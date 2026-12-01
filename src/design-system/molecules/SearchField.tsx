@@ -10,6 +10,7 @@ type Props = {
   onSubmit: () => void;
   placeholder?: string;
   id?: string;
+  label?: string;
 };
 
 export function SearchField({
@@ -18,16 +19,17 @@ export function SearchField({
   onSubmit,
   placeholder = "Search",
   id = "catalog-search",
+  label = "Search",
 }: Props) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     onSubmit();
   };
   return (
-    <form className={styles.form} onSubmit={submit} role="search">
+    <form className={styles.form} onSubmit={submit} role="search" aria-label={label}>
       <Icon icon={SearchIcon} size={16} />
       <VisuallyHidden>
-        <label htmlFor={id}>Search</label>
+        <label htmlFor={id}>{label}</label>
       </VisuallyHidden>
       <input
         id={id}

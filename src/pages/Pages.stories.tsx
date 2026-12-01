@@ -13,7 +13,7 @@ import { TrackDetailPage } from "./TrackDetailPage.tsx";
 
 const meta = { title: "Pages/Screens", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 function Screen({ initial, children }: { initial: string; children: ReactNode }) {
   return (

@@ -4,7 +4,7 @@ import { size } from "./sizes.ts";
 
 const meta = { title: "Tokens/Radii", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Corners: Story = {
   render: () => (

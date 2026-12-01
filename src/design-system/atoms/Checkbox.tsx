@@ -7,6 +7,7 @@ type Props = {
   checked: boolean;
   onChange?: (checked: boolean) => void;
   label?: string;
+  ariaLabel?: string;
   disabled?: boolean;
   labelledBy?: string;
 };
@@ -19,7 +20,7 @@ function Box({ checked }: { checked: boolean }) {
   );
 }
 
-export function Checkbox({ checked, onChange, label, disabled, labelledBy }: Props) {
+export function Checkbox({ checked, onChange, label, ariaLabel, disabled, labelledBy }: Props) {
   if (!onChange) {
     return <Box checked={checked} />;
   }
@@ -30,6 +31,7 @@ export function Checkbox({ checked, onChange, label, disabled, labelledBy }: Pro
         type="checkbox"
         checked={checked}
         disabled={disabled}
+        aria-label={label ? undefined : ariaLabel}
         aria-labelledby={labelledBy}
         onChange={(event) => onChange(event.target.checked)}
       />

@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { Delta } from "../atoms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./Metric.module.css";
 
 type Props = {
   label: string;
-  value: string;
+  value: ReactNode;
   delta?: number;
   hint?: string;
 };

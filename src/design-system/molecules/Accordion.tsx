@@ -14,12 +14,12 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
         const expanded = open === item.id;
         return (
           <section key={item.id} className={styles.item}>
-            <h3 className={styles.heading}>
+            <h2 className={styles.heading}>
               <button type="button" className={styles.trigger} aria-expanded={expanded} aria-controls={`${base}-${item.id}`} id={`${base}-${item.id}-btn`} onClick={() => setOpen(expanded ? null : item.id)}>
                 {item.title}
                 <span className={expanded ? styles.chevronOpen : styles.chevron}><Icon icon={ArrowDown01Icon} size={16} /></span>
               </button>
-            </h3>
+            </h2>
             <div id={`${base}-${item.id}`} role="region" aria-labelledby={`${base}-${item.id}-btn`} className={expanded ? styles.panelOpen : styles.panel}>
               <div className={styles.inner}>{item.body}</div>
             </div>

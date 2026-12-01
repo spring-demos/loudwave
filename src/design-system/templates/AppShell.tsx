@@ -1,7 +1,7 @@
 import { Menu01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 import { Outlet } from "react-router";
-import { IconButton } from "../atoms/index.ts";
+import { Button, IconButton } from "../atoms/index.ts";
 import { Sidebar } from "../organisms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./AppShell.module.css";
@@ -15,7 +15,7 @@ export function AppShell() {
       </a>
       <Sidebar open={open} onNavigate={() => setOpen(false)} />
       {open ? (
-        <button type="button" className={styles.scrim} aria-label="Close menu" onClick={() => setOpen(false)} />
+        <Button variant="ghost" className={styles.scrim} aria-label="Close menu" onClick={() => setOpen(false)} />
       ) : null}
       <div className={styles.main}>
         <div className={styles.mobileBar}>

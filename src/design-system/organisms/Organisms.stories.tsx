@@ -36,7 +36,7 @@ const meta = {
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const ShellHeader: Story = {
   render: () => <Header title="Analytics" description="Streams, completion, and where the catalog is being heard." actions={<EditDashboardPopover sections={DEFAULT_SECTIONS} onToggle={() => undefined} onReset={() => undefined} />} />,

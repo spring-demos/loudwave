@@ -19,7 +19,7 @@ const defaultTag: Record<TextVariant, ElementType> = {
   label: "span",
   body: "p",
   name: "span",
-  heading: "h3",
+  heading: "h2",
   title: "h2",
   display: "h1",
   metric: "p",

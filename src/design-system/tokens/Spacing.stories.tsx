@@ -3,7 +3,7 @@ import { space } from "./spacing.ts";
 
 const meta = { title: "Tokens/Spacing", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Grid: Story = {
   render: () => (

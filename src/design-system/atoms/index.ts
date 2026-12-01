@@ -27,3 +27,4 @@ export { Spinner } from "./Spinner.tsx";
 export { Tag } from "./Tag.tsx";
 export { Textarea } from "./Textarea.tsx";
 export { Toggle as Switch } from "./Toggle.tsx";
+export { FileInput } from "./FileInput.tsx";

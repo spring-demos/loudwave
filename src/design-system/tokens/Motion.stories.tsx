@@ -9,7 +9,7 @@ const curves = [
 
 const meta = { title: "Tokens/Motion", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Curves: Story = {
   render: () => (

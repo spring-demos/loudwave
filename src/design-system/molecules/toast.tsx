@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { Button } from "../atoms/index.ts";
 import styles from "./toast.module.css";
 
 type ToastItem = { id: string; title: string };
@@ -29,7 +30,7 @@ export function ToastRegion() {
   return (
     <div className={styles.region} aria-live="polite">
       {api.items.map((item) => (
-        <button key={item.id} type="button" className={styles.toast} onClick={() => api.dismiss(item.id)}>{item.title}</button>
+        <Button key={item.id} variant="secondary" className={styles.toast} onClick={() => api.dismiss(item.id)}>{item.title}</Button>
       ))}
     </div>
   );

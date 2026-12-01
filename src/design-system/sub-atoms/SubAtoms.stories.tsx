@@ -4,7 +4,7 @@ import { Divider, Dot, Icon, Mark, Text, VisuallyHidden } from "./index.ts";
 
 const meta = { title: "Sub-atoms/Pieces" } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const IconSizes: Story = {
   render: () => (

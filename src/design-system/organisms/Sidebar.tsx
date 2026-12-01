@@ -11,6 +11,7 @@ import { useNavigate } from "react-router";
 import { useAppState } from "../../app/state.tsx";
 import { inbox, searchCatalog } from "../../data/model.ts";
 import { cn } from "../cn.ts";
+import { Button } from "../atoms/index.ts";
 import { NavItem, SearchField } from "../molecules/index.ts";
 import { Icon, Mark, Text } from "../sub-atoms/index.ts";
 import styles from "./Sidebar.module.css";
@@ -43,6 +44,8 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
       </div>
       <div className={styles.search}>
         <SearchField
+          id="sidebar-search"
+          label="Search the catalog"
           value={query}
           onChange={(value) => {
             setQuery(value);
@@ -56,9 +59,9 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
         {query && hits.length > 0 ? (
           <div className={styles.results} role="listbox">
             {hits.map((hit, index) => (
-              <button
+              <Button
                 key={hit.id}
-                type="button"
+                variant="ghost"
                 className={styles.result}
                 data-active={index === activeHit}
                 onMouseEnter={() => setActiveHit(index)}
@@ -68,7 +71,7 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
                 <Text variant="caption" tone="secondary">
                   {hit.meta}
                 </Text>
-              </button>
+              </Button>
             ))}
           </div>
         ) : null}
@@ -88,15 +91,15 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
           <span className={styles.groupLink}>
             <NavItem to="/" label="Analytics" icon={Analytics01Icon} end quiet />
           </span>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             className={styles.chevron}
             aria-expanded={navOpen.analytics}
             aria-label="Show Analytics sections"
             onClick={() => setNavOpen("analytics", !navOpen.analytics)}
           >
             <Icon icon={navOpen.analytics ? ChevronDownIcon : ChevronRightIcon} size={16} />
-          </button>
+          </Button>
         </div>
         {navOpen.analytics ? (
           <>
@@ -109,15 +112,15 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
           <span className={styles.groupLink}>
             <NavItem to="/library" label="Library" icon={LibraryIcon} end quiet />
           </span>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             className={styles.chevron}
             aria-expanded={navOpen.library}
             aria-label="Show Library sections"
             onClick={() => setNavOpen("library", !navOpen.library)}
           >
             <Icon icon={navOpen.library ? ChevronDownIcon : ChevronRightIcon} size={16} />
-          </button>
+          </Button>
         </div>
         {navOpen.library ? (
           <>

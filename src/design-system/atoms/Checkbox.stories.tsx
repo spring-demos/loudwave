@@ -1,9 +1,23 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Checkbox } from "./Checkbox.tsx";
-const meta = { title: "Atoms/Checkbox" } satisfies Meta;
+const meta = {
+  title: "Atoms/Checkbox",
+  component: Checkbox,
+  args: { checked: true, label: "Total streams", onChange: () => undefined },
+} satisfies Meta<typeof Checkbox>;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
+export const Play: Story = {
+  render: (args) => {
+    function Demo() {
+      const [on, setOn] = useState(args.checked);
+      return <Checkbox {...args} checked={on} onChange={setOn} />;
+    }
+    return <Demo />;
+  },
+};
+
 export const States: Story = {
   render: () => {
     const Demo = () => {

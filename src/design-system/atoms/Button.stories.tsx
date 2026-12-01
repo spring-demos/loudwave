@@ -7,9 +7,9 @@ const meta = {
   title: "Atoms/Button",
   component: Button,
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
-} satisfies Meta;
+} satisfies Meta<typeof Button>;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = { args: { variant: "primary", children: "Edit dashboard" } };
 export const Secondary: Story = { args: { variant: "secondary", children: "Archive" } };
@@ -19,11 +19,12 @@ export const Disabled: Story = { args: { variant: "primary", disabled: true, chi
 
 export const Morph: Story = {
   args: { children: "Save" },
-  render: () => {
+  render: (args) => {
     function Demo() {
-      const [label, setLabel] = useState<"Save" | "Saving" | "Saved">("Save");
+      const [label, setLabel] = useState(String(args.children ?? "Save"));
       return (
         <Button
+          {...args}
           variant="primary"
           loading={label === "Saving"}
           onClick={() => {

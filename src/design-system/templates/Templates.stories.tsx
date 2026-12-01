@@ -21,7 +21,7 @@ const meta = {
   ],
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 function AnalyticsDemo() {
   const state = useAppState();

@@ -21,7 +21,7 @@ const meta = {
   decorators: [(Story) => <MemoryRouter><div style={{ width: 360 }}><Story /></div></MemoryRouter>],
 } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Metrics: Story = {
   render: () => (

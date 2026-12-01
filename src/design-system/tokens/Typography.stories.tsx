@@ -3,7 +3,7 @@ import { typeScale } from "./typography.ts";
 
 const meta = { title: "Tokens/Typography", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Scale: Story = {
   render: () => (

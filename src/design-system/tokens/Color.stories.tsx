@@ -3,7 +3,7 @@ import { primitiveColor, semanticColor } from "./colors.ts";
 
 const meta = { title: "Tokens/Color", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 function Swatch({ name, value }: { name: string; value: string }) {
   return (
