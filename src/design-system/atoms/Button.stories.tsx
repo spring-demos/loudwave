@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { Button } from "./Button.tsx";
@@ -6,12 +7,34 @@ const meta = {
   title: "Atoms/Button",
   component: Button,
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
-} satisfies Meta<typeof Button>;
+} satisfies Meta;
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj;
 
 export const Primary: Story = { args: { variant: "primary", children: "Edit dashboard" } };
 export const Secondary: Story = { args: { variant: "secondary", children: "Archive" } };
 export const Ghost: Story = { args: { variant: "ghost", children: "Cancel" } };
 export const Small: Story = { args: { size: "small", variant: "secondary", children: "Deliver" } };
 export const Disabled: Story = { args: { variant: "primary", disabled: true, children: "Save draft" } };
+
+export const Morph: Story = {
+  args: { children: "Save" },
+  render: () => {
+    function Demo() {
+      const [label, setLabel] = useState<"Save" | "Saving" | "Saved">("Save");
+      return (
+        <Button
+          variant="primary"
+          loading={label === "Saving"}
+          onClick={() => {
+            setLabel("Saving");
+            window.setTimeout(() => setLabel("Saved"), 700);
+          }}
+        >
+          {label}
+        </Button>
+      );
+    }
+    return <Demo />;
+  },
+};

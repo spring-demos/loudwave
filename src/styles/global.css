@@ -66,8 +66,8 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--lw-color-text);
-  outline-offset: 2px;
+  outline: var(--lw-focus-ring);
+  outline-offset: var(--lw-focus-offset);
 }
 
 * {

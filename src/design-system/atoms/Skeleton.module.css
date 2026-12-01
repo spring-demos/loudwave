@@ -1,16 +1,26 @@
 .root {
   display: block;
+  position: relative;
+  overflow: hidden;
   background: color-mix(in srgb, var(--lw-color-text) 8%, var(--lw-color-surface));
   border-radius: var(--lw-radius-sm);
-  animation: pulse 1.2s var(--lw-motion-ease) infinite;
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lw-color-text) 16%, transparent), transparent);
+  translate: -100% 0;
+  animation: lw-shimmer-sweep var(--lw-dur-shimmer) linear infinite;
+  animation-delay: var(--lw-dur-loader-delay);
+}
+
+@keyframes lw-shimmer-sweep {
+  60%,
+  100% { translate: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::after { animation: none; opacity: 0; }
 }

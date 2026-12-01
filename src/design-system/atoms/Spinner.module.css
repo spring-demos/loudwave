@@ -1,0 +1,18 @@
+.root {
+  width: var(--lw-space-4);
+  height: var(--lw-space-4);
+  border: var(--lw-border-width) solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--lw-radius-full);
+  display: inline-block;
+  animation: lw-spin var(--lw-motion-duration-slow) linear infinite;
+  animation-delay: var(--lw-dur-loader-delay);
+}
+
+@keyframes lw-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { animation: none; border-top-color: currentColor; opacity: 0.7; }
+}

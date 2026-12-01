@@ -10,9 +10,19 @@
   background: transparent;
   color: var(--lw-color-text-secondary);
   transition:
-    background var(--lw-motion-duration-fast) var(--lw-motion-ease),
-    color var(--lw-motion-duration-fast) var(--lw-motion-ease),
-    border-color var(--lw-motion-duration-fast) var(--lw-motion-ease);
+    background-color var(--lw-dur-color) var(--lw-ease),
+    color var(--lw-dur-color) var(--lw-ease),
+    border-color var(--lw-dur-color) var(--lw-ease),
+    transform var(--lw-dur-press) var(--lw-ease);
+}
+
+.root:active:not(:disabled) {
+  transform: scale(var(--lw-press-scale));
+}
+
+.root:focus-visible {
+  outline: var(--lw-focus-ring);
+  outline-offset: var(--lw-focus-offset);
 }
 
 .root:hover:not(:disabled) {

@@ -1,3 +1,4 @@
+export { breakpoint } from "./breakpoints.ts";
 export { border } from "./borders.ts";
 export { colorVars, primitiveColor, semanticColor } from "./colors.ts";
 export { motion } from "./motion.ts";

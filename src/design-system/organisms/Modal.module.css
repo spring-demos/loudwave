@@ -17,18 +17,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--lw-space-4);
-  animation: rise var(--lw-motion-duration) var(--lw-motion-ease);
+  transform-origin: center;
+  animation: rise var(--lw-dur-dialog) var(--lw-ease);
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--lw-rise)) scale(var(--lw-press-scale));
   }
   to {
     opacity: 1;
     transform: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog { animation: none; }
 }
 
 .head {

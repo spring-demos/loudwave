@@ -1,29 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { motion, zIndex } from "./index.ts";
+import { motion } from "./motion.ts";
+
+const curves = [
+  ["Standard", motion.ease, motion.press],
+  ["Morph", motion.easeMorph, motion.morphLabel],
+  ["Drawer", motion.easeDrawer, motion.drawer],
+] as const;
 
 const meta = { title: "Tokens/Motion", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj;
 
-export const Durations: Story = {
+export const Curves: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: 16, padding: 32, maxWidth: 560 }}>
-      <p style={{ margin: 0 }}>Ease {motion.ease}. Reduced motion: {motion.reducedMotion}.</p>
-      {([
-        ["fast", motion.durationFast],
-        ["base", motion.duration],
-        ["slow", motion.durationSlow],
-      ] as const).map(([name, ms]) => (
+    <div style={{ display: "grid", gap: "var(--lw-space-4)", padding: "var(--lw-space-8)", maxWidth: 640 }}>
+      {curves.map(([name, easing, duration]) => (
         <div key={name}>
-          <div style={{ marginBottom: 6 }}>{name} · {ms}ms</div>
-          <div style={{ height: 8, width: 48, background: "#fff", borderRadius: 99, animation: `slide ${ms}ms ${motion.ease} infinite alternate` }} />
+          <div>{name} · {easing} · {duration}ms</div>
+          <div style={{ height: "var(--lw-space-2)", width: "var(--lw-space-12)", borderRadius: "var(--lw-radius-full)", background: "var(--lw-color-text)", animation: `lw-slide ${duration}ms ${easing} infinite alternate` }} />
         </div>
       ))}
-      <style>{`@keyframes slide { from { transform: translateX(0); } to { transform: translateX(240px); } }`}</style>
-      <h3 style={{ fontWeight: 500 }}>Z-index</h3>
-      {Object.entries(zIndex).map(([name, value]) => (
-        <div key={name}>{name}: {value}</div>
-      ))}
+      <style>{`@keyframes lw-slide { from { transform: translateX(0); } to { transform: translateX(240px); } }`}</style>
     </div>
   ),
 };

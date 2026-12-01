@@ -1,20 +1,24 @@
 .root {
-  width: 28px;
-  height: 16px;
+  width: var(--lw-size-switch-w);
+  height: var(--lw-size-switch-h);
   border-radius: var(--lw-radius-full);
   border: var(--lw-border);
   background: transparent;
-  padding: 1px;
+  padding: var(--lw-border-width);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  transition: background var(--lw-motion-duration-fast) var(--lw-motion-ease);
+  transition: background-color var(--lw-dur-switch-track) var(--lw-ease), border-color var(--lw-dur-switch-track) var(--lw-ease);
+}
+
+.root:focus-visible {
+  outline: var(--lw-focus-ring);
+  outline-offset: var(--lw-focus-offset);
 }
 
 .on {
   background: var(--lw-color-text);
   border-color: var(--lw-color-text);
-  justify-content: flex-end;
 }
 
 .root:disabled {
@@ -23,12 +27,22 @@
 }
 
 .knob {
-  width: 12px;
-  height: 12px;
+  width: var(--lw-size-switch-thumb);
+  height: var(--lw-size-switch-thumb);
   border-radius: var(--lw-radius-full);
   background: var(--lw-color-text);
+  transform: translateX(0);
+  transition:
+    transform var(--lw-dur-switch-thumb) var(--lw-ease),
+    width var(--lw-dur-switch-stretch) var(--lw-ease),
+    background-color var(--lw-dur-switch-track) var(--lw-ease);
 }
 
 .on .knob {
+  transform: translateX(var(--lw-switch-travel));
   background: var(--lw-color-bg);
+}
+
+.root:active:not(:disabled) .knob {
+  width: calc(var(--lw-size-switch-thumb) + var(--lw-space-1));
 }

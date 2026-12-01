@@ -8,6 +8,14 @@
   display: inline-grid;
   place-items: center;
   flex: none;
+  transition:
+    background-color var(--lw-dur-press) var(--lw-ease),
+    border-color var(--lw-dur-press) var(--lw-ease),
+    transform var(--lw-dur-press) var(--lw-ease);
+}
+
+.label:active .box {
+  transform: scale(var(--lw-press-scale));
 }
 
 .checked {

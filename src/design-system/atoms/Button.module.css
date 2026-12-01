@@ -14,10 +14,22 @@
   font-weight: var(--lw-font-weight-medium);
   text-decoration: none;
   white-space: nowrap;
+  overflow: clip;
   transition:
-    background var(--lw-motion-duration-fast) var(--lw-motion-ease),
-    border-color var(--lw-motion-duration-fast) var(--lw-motion-ease),
-    color var(--lw-motion-duration-fast) var(--lw-motion-ease);
+    background-color var(--lw-dur-color) var(--lw-ease),
+    border-color var(--lw-dur-color) var(--lw-ease),
+    color var(--lw-dur-color) var(--lw-ease),
+    transform var(--lw-dur-press) var(--lw-ease),
+    opacity var(--lw-dur-press) var(--lw-ease);
+}
+
+.root:active:not(:disabled):not([data-loading]) {
+  transform: scale(var(--lw-press-scale));
+}
+
+.root:focus-visible {
+  outline: var(--lw-focus-ring);
+  outline-offset: var(--lw-focus-offset);
 }
 
 .root:disabled,
@@ -55,4 +67,55 @@
 .ghost:hover:not(:disabled) {
   background: color-mix(in srgb, var(--lw-color-text) 6%, transparent);
   color: var(--lw-color-text);
+}
+
+.iconOnly {
+  width: var(--lw-size-button);
+  padding: 0;
+}
+
+.small.iconOnly {
+  width: var(--lw-size-button-sm);
+}
+
+.icon,
+.label {
+  transition:
+    opacity var(--lw-dur-morph-label) var(--lw-ease-morph),
+    filter var(--lw-dur-morph-label) var(--lw-ease-morph),
+    transform var(--lw-dur-morph-label) var(--lw-ease-morph);
+}
+
+.icon {
+  transition-duration: var(--lw-dur-morph-icon);
+}
+
+.root[data-ready] .label[data-enter="false"],
+.root[data-ready] .icon[data-enter="false"] {
+  opacity: 0;
+  filter: blur(var(--lw-blur-short));
+  transform: translateY(25%);
+}
+
+.label {
+  position: relative;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--lw-color-text) 55%, transparent) 50%, transparent 80%);
+  translate: -120% 0;
+  animation: lw-sheen var(--lw-dur-shimmer-text) linear infinite;
+  animation-delay: var(--lw-dur-loader-delay);
+  pointer-events: none;
+}
+
+@keyframes lw-sheen {
+  to { translate: 120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen { animation: none; opacity: 0; }
+  .label, .icon { filter: none; transform: none; opacity: 1; }
 }

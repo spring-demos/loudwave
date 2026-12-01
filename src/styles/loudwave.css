@@ -508,6 +508,7 @@ html,body{background:var(--bg-screen);color:var(--text-primary)}
 [data-theme=dark] .banner .ghost:hover{background:rgba(11,13,18,.06)}
 [data-theme=dark] .qbtn{background:var(--bg-grey)}
 
+/* Period switch used by the prototype screens. */
 :root{--seg-track:rgba(0,0,0,.04);--seg-fg:rgba(0,0,0,.61);--seg-fg-on:rgba(0,0,0,.88);--seg-on-bg:#fff;--seg-on-shadow:rgba(0,0,0,.06) 0 0 0 .5px,rgba(0,0,0,.06) 0 1px 2px;--seg-count:rgba(0,0,0,.4);--seg-focus:#0060e2b3}
 [data-theme=dark]{--seg-track:rgba(255,255,255,.06);--seg-fg:rgba(255,255,255,.62);--seg-fg-on:rgba(255,255,255,.9);--seg-on-bg:#2a2a2e;--seg-on-shadow:rgba(255,255,255,.1) 0 0 0 .5px;--seg-count:rgba(255,255,255,.4)}
 .tabs{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;padding:2px;border-radius:7px;background:var(--seg-track);isolation:isolate}
@@ -523,6 +524,7 @@ html,body{background:var(--bg-screen);color:var(--text-primary)}
   transition:transform 200ms var(--ease-out),width 200ms var(--ease-out),background-color .14s,box-shadow .14s}
 .seg-ind.no-anim{transition:none}
 .has-ind>.tab.on,.has-ind>button.on{background:transparent;box-shadow:none}
+/* Muted count sitting in a period switch. */
 .tabs .badge.tab{all:unset;font-size:12px;line-height:16px;color:var(--seg-count);font-variant-numeric:tabular-nums;transition:color .14s}
 .tabs .tab.on .badge.tab{color:var(--seg-fg)}
 .inbox .col .tabs{display:inline-flex;width:auto;align-self:flex-start}
@@ -530,6 +532,7 @@ html,body{background:var(--bg-screen);color:var(--text-primary)}
 @media (pointer:coarse){.tabs .tab,.seg-ind{height:32px}}
 @media (prefers-reduced-motion:reduce){.tabs .tab,.seg-ind{transition:none!important}}
 
+/* Compact control sizes used by the prototype screens. */
 .btn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;line-height:16px;gap:4px}
 .btn .ic{--s:16px}
 .btn-sm{height:28px;padding:0 10px;border-radius:7px;font-size:12px}

@@ -6,9 +6,10 @@
 .tip {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%);
-  padding: 4px 8px;
+  bottom: calc(100% + var(--lw-space-2));
+  transform: translateX(-50%) scale(var(--lw-enter-scale));
+  transform-origin: center bottom;
+  padding: var(--lw-space-1) var(--lw-space-2);
   border-radius: var(--lw-radius-sm);
   border: var(--lw-border);
   background: var(--lw-color-surface);
@@ -19,10 +20,13 @@
   pointer-events: none;
   opacity: 0;
   z-index: var(--lw-z-tooltip);
-  transition: opacity var(--lw-motion-duration-fast) var(--lw-motion-ease);
+  transition:
+    opacity var(--lw-dur-tooltip) var(--lw-ease),
+    transform var(--lw-dur-tooltip) var(--lw-ease);
 }
 
 .wrap:hover .tip,
 .wrap:focus-within .tip {
   opacity: 1;
+  transform: translateX(-50%) scale(1);
 }

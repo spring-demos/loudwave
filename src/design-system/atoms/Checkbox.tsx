@@ -1,6 +1,6 @@
 import { Tick02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "../cn.ts";
+import { Icon } from "../sub-atoms/index.ts";
 import styles from "./Checkbox.module.css";
 
 type Props = {
@@ -14,9 +14,7 @@ type Props = {
 function Box({ checked }: { checked: boolean }) {
   return (
     <span className={cn(styles.box, checked && styles.checked)} aria-hidden="true">
-      {checked ? (
-        <HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={1.5} color="currentColor" />
-      ) : null}
+      {checked ? <Icon icon={Tick02Icon} size={12} /> : null}
     </span>
   );
 }

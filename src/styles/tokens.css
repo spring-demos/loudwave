@@ -75,9 +75,96 @@
   --lw-z-tooltip: 50;
   --lw-z-modal: 60;
 
-  --lw-motion-duration-fast: 120ms;
+  --lw-color-icon: var(--lw-color-text);
+  --lw-color-accent: var(--lw-color-text-cta);
+  --lw-color-status-success: var(--lw-color-delta-positive);
+  --lw-color-status-warning: var(--lw-color-flag-gold);
+  --lw-color-status-danger: var(--lw-color-delta-negative);
+  --lw-color-status-info: var(--lw-color-text-cta);
+
+  --lw-motion-duration-fast: 160ms;
   --lw-motion-duration: 180ms;
   --lw-motion-duration-slow: 280ms;
-  --lw-motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --lw-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lw-ease-morph: cubic-bezier(0.25, 1, 0.5, 1);
+  --lw-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --lw-dur-press: 160ms;
+  --lw-dur-color: 160ms;
+  --lw-dur-switch-thumb: 260ms;
+  --lw-dur-switch-stretch: 160ms;
+  --lw-dur-switch-track: 200ms;
+  --lw-dur-glide-lead: 270ms;
+  --lw-dur-glide-trail: 400ms;
+  --lw-dur-morph-label: 480ms;
+  --lw-dur-morph-icon: 520ms;
+  --lw-dur-morph-width: 480ms;
+  --lw-dur-unfold: 380ms;
+  --lw-dur-unfold-fade: 240ms;
+  --lw-dur-chevron: 360ms;
+  --lw-dur-row-height: 460ms;
+  --lw-dur-row-fade: 300ms;
+  --lw-dur-ticker: 900ms;
+  --lw-dur-shimmer: 2.2s;
+  --lw-dur-shimmer-text: 2s;
+  --lw-dur-crossfade: 420ms;
+  --lw-dur-pop: 200ms;
+  --lw-dur-tooltip: 160ms;
+  --lw-dur-dialog: 260ms;
+  --lw-dur-drawer: 320ms;
+  --lw-dur-loader-delay: 150ms;
+  --lw-dur-list-in: 280ms;
+  --lw-blur: 10px;
+  --lw-blur-short: 3px;
+  --lw-rise: 8px;
+  --lw-press-scale: 0.97;
+  --lw-enter-scale: 0.98;
+  --lw-pop-scale: 0.96;
+  --lw-size-switch-w: 28px;
+  --lw-size-switch-h: 16px;
+  --lw-size-switch-thumb: 12px;
+  --lw-switch-travel: 14px;
+  --lw-size-tab-indicator: 2px;
+  --lw-z-drawer: 45;
+  --lw-z-toast: 70;
+  --lw-bp-sm: 640px;
+  --lw-bp-md: 768px;
+  --lw-bp-lg: 1024px;
+  --lw-bp-xl: 1280px;
+  --lw-focus-ring: 2px solid var(--lw-color-text);
+  --lw-focus-offset: 2px;
   --lw-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lw-motion-duration-fast: 1ms;
+    --lw-motion-duration: 1ms;
+    --lw-motion-duration-slow: 1ms;
+    --lw-dur-press: 1ms;
+    --lw-dur-color: 1ms;
+    --lw-dur-switch-thumb: 1ms;
+    --lw-dur-switch-stretch: 1ms;
+    --lw-dur-switch-track: 1ms;
+    --lw-dur-glide-lead: 1ms;
+    --lw-dur-glide-trail: 1ms;
+    --lw-dur-morph-label: 1ms;
+    --lw-dur-morph-icon: 1ms;
+    --lw-dur-morph-width: 1ms;
+    --lw-dur-unfold: 1ms;
+    --lw-dur-unfold-fade: 1ms;
+    --lw-dur-chevron: 1ms;
+    --lw-dur-row-height: 1ms;
+    --lw-dur-row-fade: 1ms;
+    --lw-dur-ticker: 1ms;
+    --lw-dur-crossfade: 1ms;
+    --lw-dur-pop: 1ms;
+    --lw-dur-tooltip: 1ms;
+    --lw-dur-dialog: 1ms;
+    --lw-dur-drawer: 1ms;
+    --lw-dur-loader-delay: 0ms;
+    --lw-dur-list-in: 1ms;
+    --lw-dur-shimmer: 1ms;
+    --lw-dur-shimmer-text: 1ms;
+  }
 }
