@@ -3,6 +3,10 @@
   flex-direction: column;
   gap: var(--lw-space-6);
   flex: 1;
+  width: min(100%, var(--lw-size-page));
+  max-width: var(--lw-size-page);
+  margin-inline: auto;
+  align-self: center;
   padding: var(--lw-space-6) var(--lw-space-8) var(--lw-space-4);
 }
 

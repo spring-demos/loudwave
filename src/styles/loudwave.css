@@ -104,7 +104,7 @@ img{display:block}
 
 /* ===== Main ===== */
 .main{flex:1;min-width:0;padding:40px 40px 64px;position:relative}
-.view{width:100%;max-width:1090px}
+.view{width:100%;max-width:1090px;margin-inline:auto}
 .view.enter{animation:viewIn var(--dur) var(--ease-out)}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .title-row{display:flex;align-items:center;justify-content:space-between;height:70px;margin-bottom:24px;gap:16px}

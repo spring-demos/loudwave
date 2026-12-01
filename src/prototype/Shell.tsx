@@ -219,7 +219,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <i style={{ width: "12.4%" }} />
             </div>
           </div>
-          <div className="user-card" data-pop-root="">
+          <div className="user-card">
             <div className="who">
               <div className="avatar">
                 <img src={IMG.avatar} alt="" />
@@ -227,41 +227,9 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
               <div className="who-txt">
                 <p>Alexandra Johnson</p>
-                <p style={{ display: "flex", alignItems: "center", gap: 6 }}>Music Producer</p>
+                <p>Music Producer</p>
               </div>
             </div>
-            <button
-              className="icon-btn bordered"
-              aria-label="Account menu"
-              aria-expanded={s.pop === "user"}
-              onClick={() => s.patch({ pop: s.pop === "user" ? null : "user" })}
-            >
-              <Ic name="sort" size={16} />
-            </button>
-            {s.pop === "user" ? (
-              <div className="pop left rise" style={{ left: 0, right: 0, bottom: 76, transformOrigin: "bottom center" }}>
-                <p className="ttl">Alexandra Johnson</p>
-                <button className="opt" onClick={() => s.showToast("Account settings are not part of this prototype")}>
-                  Account settings
-                </button>
-                <button className="opt" onClick={() => { s.patch({ pop: null }); go("/inbox"); }}>
-                  Message center
-                </button>
-                <div className="sep" />
-                <button
-                  className="opt"
-                  onClick={() => {
-                    if (confirm("Reset all demo data (tracks, messages, layout)?")) {
-                      localStorage.removeItem("loudwave-music-proto-v1");
-                      location.href = "/";
-                      location.reload();
-                    }
-                  }}
-                >
-                  Reset demo data
-                </button>
-              </div>
-            ) : null}
           </div>
         </div>
       </aside>
