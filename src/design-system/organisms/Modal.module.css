@@ -18,7 +18,18 @@
   flex-direction: column;
   gap: var(--lw-space-4);
   transform-origin: center;
-  animation: rise var(--lw-dur-dialog) var(--lw-ease);
+  animation: rise var(--lw-dur-dialog) var(--lw-ease) both;
+}
+
+.dialog:focus,
+.dialog:focus-visible,
+.overlay:focus,
+.overlay:focus-visible {
+  outline: none;
+}
+
+.dialog[data-open="false"] {
+  animation-direction: reverse;
 }
 
 @keyframes rise {

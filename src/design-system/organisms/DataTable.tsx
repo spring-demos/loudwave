@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Button, Checkbox, Skeleton } from "../atoms/index.ts";
 import { Alert, EmptyState } from "../molecules/index.ts";
 import { Text } from "../sub-atoms/index.ts";
+import { cn } from "../cn.ts";
 import panel from "./panel.module.css";
 import styles from "./DataTable.module.css";
 
@@ -21,9 +22,10 @@ type Props<T extends { id: string }> = {
   rows: T[];
   caption: string;
   status?: Status;
+  density?: "regular" | "compact";
 };
 
-export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready" }: Props<T>) {
+export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready", density = "regular" }: Props<T>) {
   const [sort, setSort] = useState<{ id: string; dir: "asc" | "desc" } | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const ordered = useMemo(() => {
@@ -43,7 +45,7 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
   const allSelected = ordered.length > 0 && selected.length === ordered.length;
 
   return (
-    <section className={panel.panel} aria-label={caption}>
+    <section className={cn(panel.panel, density === "compact" && styles.compact)} aria-label={caption}>
       <div className={panel.head}>
         <Text variant="heading">{caption}</Text>
         <Text variant="caption" tone="secondary">

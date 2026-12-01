@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../atoms/index.ts";
+import { Text } from "../sub-atoms/index.ts";
 import { Modal } from "./Modal.tsx";
 
 const meta = { title: "Organisms/Dialog", component: Modal, tags: ["autodocs"] } satisfies Meta<typeof Modal>;
@@ -8,15 +9,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Play: Story = {
-  args: { open: false, title: "Archive", onClose: () => undefined, children: null },
+  args: { open: true, title: "Archive this single?", onClose: () => undefined, children: null },
   render: () => {
     function Demo() {
-      const [open, setOpen] = useState(false);
+      const [open, setOpen] = useState(true);
       return (
-        <div>
+        <div style={{ minHeight: 420 }}>
           <Button variant="primary" onClick={() => setOpen(true)}>Archive Midnight Dreams</Button>
-          <Modal open={open} title="Archive this single?" onClose={() => setOpen(false)}>
-            Sarah Lane can still open the stems from Studio.
+          <Modal
+            open={open}
+            title="Archive this single?"
+            onClose={() => setOpen(false)}
+            footer={
+              <>
+                <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+                <Button variant="primary" onClick={() => setOpen(false)}>Archive</Button>
+              </>
+            }
+          >
+            <Text variant="body">Sarah Lane can still open the stems from Studio.</Text>
           </Modal>
         </div>
       );

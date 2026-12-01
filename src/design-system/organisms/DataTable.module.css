@@ -61,6 +61,16 @@
   min-width: 0;
 }
 
+.compact td,
+.compact th {
+  padding-top: var(--lw-space-1);
+  padding-bottom: var(--lw-space-1);
+}
+
+.compact .wrap {
+  max-height: none;
+}
+
 .demo {
   display: flex;
   flex-direction: column;

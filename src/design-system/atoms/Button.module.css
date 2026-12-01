@@ -23,7 +23,8 @@
     opacity var(--lw-dur-press) var(--lw-ease);
 }
 
-.root:active:not(:disabled):not([data-loading]) {
+.root:active:not(:disabled):not([data-loading]),
+.root[data-pressed="true"]:not(:disabled):not([data-loading]) {
   transform: scale(var(--lw-press-scale));
 }
 

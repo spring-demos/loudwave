@@ -1,13 +1,14 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { formatCount } from "../../data/format.ts";
-import { tracks } from "../../data/model.ts";
+import { presentTracks } from "../catalog.ts";
 import { Cover } from "../atoms/index.ts";
 import { SegmentedControl } from "../molecules/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { DataTable, type Column } from "./DataTable.tsx";
 import styles from "./DataTable.module.css";
 
+const tracks = presentTracks();
 type Row = (typeof tracks)[number];
 
 const columns: Column<Row>[] = [
@@ -33,7 +34,8 @@ const meta = {
   title: "Organisms/DataTable",
   component: DataTable,
   tags: ["autodocs"],
-  parameters: { layout: "padded" },
+  parameters: { layout: "fullscreen" },
+  decorators: [(Story) => <div style={{ padding: "var(--lw-space-8)", background: "var(--lw-color-bg)", minHeight: "100vh" }}><Story /></div>],
 } satisfies Meta<typeof DataTable>;
 export default meta;
 type Story = StoryObj<typeof meta>;

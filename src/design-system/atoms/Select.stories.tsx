@@ -6,6 +6,7 @@ import { Select } from "./Select.tsx";
 const options = [
   { value: "single", label: "Single" },
   { value: "ep", label: "EP" },
+  { value: "album", label: "Album" },
 ];
 
 const meta = {
@@ -17,6 +18,16 @@ const meta = {
 } satisfies Meta<typeof Select>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Open: Story = {
+  render: (args) => {
+    function Demo() {
+      const [value, setValue] = useState(String(args.value ?? "single"));
+      return <Select {...args} defaultOpen value={value} onChange={(event) => setValue(event.target.value)} />;
+    }
+    return <Demo />;
+  },
+};
 
 export const Play: Story = {
   render: (args) => {

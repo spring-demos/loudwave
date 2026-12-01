@@ -4,13 +4,13 @@ import { AppStateProvider } from "../../app/state.tsx";
 import { AppShell } from "./AppShell.tsx";
 import { DashboardPage, DetailPage, EmptyPage, FormPage, ListPage, SettingsPage } from "./ExperimentPages.tsx";
 
-function Screen({ children }: { children: React.ReactNode }) {
+function Screen({ path, children }: { path: string; children: React.ReactNode }) {
   return (
-    <MemoryRouter initialEntries={["/"]}>
+    <MemoryRouter initialEntries={[path]}>
       <AppStateProvider>
         <Routes>
           <Route element={<AppShell />}>
-            <Route index element={children} />
+            <Route path="*" element={children} />
           </Route>
         </Routes>
       </AppStateProvider>
@@ -26,9 +26,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Dashboard: Story = { render: () => <Screen><DashboardPage /></Screen> };
-export const List: Story = { render: () => <Screen><ListPage /></Screen> };
-export const Detail: Story = { render: () => <Screen><DetailPage /></Screen> };
-export const Settings: Story = { render: () => <Screen><SettingsPage /></Screen> };
-export const Form: Story = { render: () => <Screen><FormPage /></Screen> };
-export const Empty: Story = { render: () => <Screen><EmptyPage /></Screen> };
+export const Dashboard: Story = { render: () => <Screen path="/"><DashboardPage /></Screen> };
+export const List: Story = { render: () => <Screen path="/library/tracks"><ListPage /></Screen> };
+export const Detail: Story = { render: () => <Screen path="/library/tracks/midnight-dreams"><DetailPage /></Screen> };
+export const Settings: Story = { render: () => <Screen path="/settings"><SettingsPage /></Screen> };
+export const Form: Story = { render: () => <Screen path="/studio"><FormPage /></Screen> };
+export const Empty: Story = { render: () => <Screen path="/library"><EmptyPage /></Screen> };

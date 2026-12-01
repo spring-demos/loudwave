@@ -1,4 +1,5 @@
 .region { position: fixed; right: var(--lw-space-4); bottom: var(--lw-space-4); z-index: var(--lw-z-toast); display: flex; flex-direction: column; gap: var(--lw-space-2); }
-.toast { border: var(--lw-border); background: var(--lw-color-surface); color: var(--lw-color-text); border-radius: var(--lw-radius-md); padding: var(--lw-space-3) var(--lw-space-4); text-align: left; animation: in var(--lw-dur-list-in) var(--lw-ease); }
+.toast { border: var(--lw-border); background: var(--lw-color-surface); color: var(--lw-color-text); border-radius: var(--lw-radius-md); padding: var(--lw-space-3) var(--lw-space-4); text-align: left; animation: in var(--lw-dur-list-in) var(--lw-ease); transition: opacity var(--lw-dur-list-in) var(--lw-ease), transform var(--lw-dur-list-in) var(--lw-ease); }
+.toast[data-leaving] { opacity: 0; transform: translateY(var(--lw-rise)); }
 @keyframes in { from { opacity: 0; transform: translateY(var(--lw-rise)); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

@@ -5,13 +5,14 @@ import {
   InboxIcon,
   LibraryIcon,
   MusicNote01Icon,
+  Settings01Icon,
 } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAppState } from "../../app/state.tsx";
 import { inbox, searchCatalog } from "../../data/model.ts";
 import { cn } from "../cn.ts";
-import { Button } from "../atoms/index.ts";
+import { Avatar, Button } from "../atoms/index.ts";
 import { NavItem, SearchField } from "../molecules/index.ts";
 import { Icon, Mark, Text } from "../sub-atoms/index.ts";
 import styles from "./Sidebar.module.css";
@@ -110,7 +111,7 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
         <NavItem to="/studio" label="Studio" icon={MusicNote01Icon} />
         <div className={styles.group}>
           <span className={styles.groupLink}>
-            <NavItem to="/library" label="Library" icon={LibraryIcon} end quiet />
+            <NavItem to="/library" label="Library" icon={LibraryIcon} quiet />
           </span>
           <Button
             variant="ghost"
@@ -135,6 +136,18 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
           badge={unread > 0 ? String(unread) : undefined}
         />
       </nav>
+      <div className={styles.footer}>
+        <div className={styles.account}>
+          <Avatar name="Alexandra" size={32} />
+          <div className={styles.identity}>
+            <Text variant="label">Alexandra</Text>
+            <Text variant="caption" tone="secondary">
+              hello@loudwave.fm
+            </Text>
+          </div>
+        </div>
+        <NavItem to="/settings" label="Settings" icon={Settings01Icon} />
+      </div>
     </aside>
   );
 }

@@ -1,6 +1,7 @@
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "../atoms/index.ts";
+import { usePresence } from "../motion/usePresence.ts";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./Modal.module.css";
 
@@ -14,11 +15,12 @@ type Props = {
 
 export function Modal({ open, title, onClose, children, footer }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const presence = usePresence(open);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !presence.mounted) return;
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus();
+    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -27,9 +29,9 @@ export function Modal({ open, title, onClose, children, footer }: Props) {
       document.removeEventListener("keydown", onKey);
       previous?.focus();
     };
-  }, [open, onClose]);
+  }, [onClose, open, presence.mounted]);
 
-  if (!open) return null;
+  if (!presence.mounted) return null;
   return (
     <div className={styles.overlay} onMouseDown={onClose}>
       <div
@@ -37,8 +39,12 @@ export function Modal({ open, title, onClose, children, footer }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        tabIndex={-1}
+        data-open={presence.visible}
         ref={dialogRef}
+        onAnimationEnd={(event) => {
+          if (event.target !== event.currentTarget) return;
+          presence.finish();
+        }}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className={styles.head}>

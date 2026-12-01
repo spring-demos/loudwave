@@ -62,6 +62,23 @@
   flex-direction: column;
   gap: 2px;
   padding: 0 var(--lw-space-2);
+  flex: 1;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-2);
+  padding: var(--lw-space-3) var(--lw-space-2) var(--lw-space-4);
+  border-top: var(--lw-border);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-2);
+  padding: 0 var(--lw-space-2);
 }
 
 .group {
