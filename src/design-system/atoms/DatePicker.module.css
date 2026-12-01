@@ -47,30 +47,26 @@
   left: 0;
   width: min(100%, 320px);
   top: calc(100% + var(--lw-space-1));
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    grid-template-rows var(--lw-dur-unfold) var(--lw-ease),
-    opacity var(--lw-dur-unfold-fade) var(--lw-ease);
-}
-
-.panel[data-open="true"] {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.clip {
-  overflow: hidden;
-}
-
-.calendar {
   padding: var(--lw-space-3);
   background: var(--lw-color-surface);
   border: var(--lw-border);
   border-radius: var(--lw-radius-sm);
+  transform-origin: top center;
+  opacity: 0;
+  transform: scale(var(--lw-enter-scale));
+  filter: blur(var(--lw-blur-short));
+  pointer-events: none;
+  transition:
+    opacity var(--lw-dur-unfold) var(--lw-ease),
+    transform var(--lw-dur-unfold) var(--lw-ease),
+    filter var(--lw-dur-unfold) var(--lw-ease);
+}
+
+.panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
 }
 
 .nav {
@@ -144,5 +140,10 @@
   .chevron,
   .chevronOpen {
     transition: none;
+  }
+
+  .panel {
+    transform: none;
+    filter: none;
   }
 }

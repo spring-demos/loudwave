@@ -10,6 +10,7 @@ export { SearchField } from "./SearchField.tsx";
 export { ShareRow } from "./ShareRow.tsx";
 export { Tabs, type TabOption } from "./Tabs.tsx";
 export { Accordion, type AccordionItem } from "./Accordion.tsx";
+export { Crossfade } from "./Crossfade.tsx";
 export { Alert } from "./Alert.tsx";
 export { AvatarGroup } from "./AvatarGroup.tsx";
 export { Breadcrumbs } from "./Breadcrumbs.tsx";

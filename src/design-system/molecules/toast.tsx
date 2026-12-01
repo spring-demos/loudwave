@@ -4,15 +4,14 @@ import { motion } from "../tokens/motion.ts";
 import styles from "./toast.module.css";
 
 type ToastItem = { id: string; title: string; leaving: boolean };
-type ToastApi = { push: (title: string) => string; dismiss: (id: string) => void; items: ToastItem[] };
+type ToastApi = { push: (title: string, id?: string) => string; dismiss: (id: string) => void; items: ToastItem[] };
 
 const ToastContext = createContext<ToastApi | null>(null);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
-  const push = useCallback((title: string) => {
-    const id = `${Date.now()}`;
-    setItems((current) => [...current, { id, title, leaving: false }]);
+  const push = useCallback((title: string, id = `${Date.now()}`) => {
+    setItems((current) => [...current.filter((item) => item.id !== id), { id, title, leaving: false }]);
     return id;
   }, []);
   const dismiss = useCallback((id: string) => {

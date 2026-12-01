@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { formatCount } from "../../data/format.ts";
 import { presentTracks } from "../catalog.ts";
-import { Cover } from "../atoms/index.ts";
+import { Button, Cover } from "../atoms/index.ts";
 import { SegmentedControl } from "../molecules/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { DataTable, type Column } from "./DataTable.tsx";
@@ -53,6 +53,32 @@ export const Loading: Story = {
 export const Empty: Story = {
   args: { columns, rows: [], caption: "Top tracks", status: "empty" },
   render: (args) => <DataTable {...args} />,
+};
+
+export const RemoveRow: Story = {
+  name: "Remove row",
+  args: { columns, rows: tracks.slice(0, 4), caption: "Tracks", status: "ready" },
+  render: (args) => {
+    function Demo() {
+      const [list, setList] = useState(args.rows);
+      const [removingId, setRemovingId] = useState<string | undefined>();
+      return (
+        <div className={styles.demo}>
+          <Button variant="secondary" onClick={() => setRemovingId(list[1]?.id)} disabled={Boolean(removingId)}>Remove row</Button>
+          <DataTable
+            {...args}
+            rows={list}
+            removingId={removingId}
+            onRemoved={(id) => {
+              setList((current) => current.filter((row) => row.id !== id));
+              setRemovingId(undefined);
+            }}
+          />
+        </div>
+      );
+    }
+    return <Demo />;
+  },
 };
 
 export const Play: Story = {

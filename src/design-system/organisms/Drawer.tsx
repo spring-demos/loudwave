@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { IconButton } from "../atoms/index.ts";
+import { cn } from "../cn.ts";
 import { focusQuiet } from "../motion/focusQuiet.ts";
 import { usePresence } from "../motion/usePresence.ts";
 import { Text } from "../sub-atoms/index.ts";
@@ -12,12 +13,14 @@ export function Drawer({
   onClose,
   children,
   footer,
+  className,
 }: {
   open: boolean;
   title: string;
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  className?: string;
 }) {
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -37,7 +40,7 @@ export function Drawer({
   return (
     <div
       ref={panel}
-      className={styles.root}
+      className={cn(styles.root, className)}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
