@@ -16,9 +16,9 @@ const columns: Column<Row>[] = [
     header: "Track",
     sort: (row) => row.title,
     cell: (row) => (
-      <span style={{ display: "flex", alignItems: "center", gap: "var(--lw-space-3)" }}>
+      <span className={styles.track}>
         <Cover src={row.cover} alt="" size={36} />
-        <span>
+        <span className={styles.titles}>
           <Text variant="label">{row.title}</Text>
           <Text variant="caption" tone="secondary">{row.artist}</Text>
         </span>

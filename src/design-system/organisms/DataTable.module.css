@@ -48,6 +48,19 @@
   color: var(--lw-color-text-secondary);
 }
 
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-3);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .demo {
   display: flex;
   flex-direction: column;

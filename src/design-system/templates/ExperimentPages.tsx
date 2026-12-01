@@ -4,6 +4,7 @@ import { seriesFor, tracks, type RangeId } from "../../data/model.ts";
 import { Button, Cover, Input, NumberTicker, Select, Textarea } from "../atoms/index.ts";
 import { FormField, ListRow, Metric, Pagination, SearchField, SegmentedControl, Tabs } from "../molecules/index.ts";
 import { ChartCard, DataTable, FormLayout, Header, type Column } from "../organisms/index.ts";
+import tableStyles from "../organisms/DataTable.module.css";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./layouts.module.css";
 
@@ -15,9 +16,9 @@ const columns: Column<Row>[] = [
     header: "Track",
     sort: (row) => row.title,
     cell: (row) => (
-      <span style={{ display: "flex", alignItems: "center", gap: "var(--lw-space-3)" }}>
+      <span className={tableStyles.track}>
         <Cover src={row.cover} alt="" size={36} />
-        <span>
+        <span className={tableStyles.titles}>
           <Text variant="label">{row.title}</Text>
           <Text variant="caption" tone="secondary">{row.artist}</Text>
         </span>
