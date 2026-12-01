@@ -4,7 +4,12 @@ import { Button } from "../atoms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { Modal } from "./Modal.tsx";
 
-const meta = { title: "Organisms/Dialog", component: Modal, tags: ["autodocs"] } satisfies Meta<typeof Modal>;
+const meta = {
+  title: "Organisms/Dialog",
+  component: Modal,
+  tags: ["autodocs"],
+  parameters: { layout: "fullscreen" },
+} satisfies Meta<typeof Modal>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -14,7 +19,7 @@ export const Play: Story = {
     function Demo() {
       const [open, setOpen] = useState(true);
       return (
-        <div style={{ minHeight: 420 }}>
+        <div style={{ minHeight: "100vh", padding: "var(--lw-space-8)", background: "var(--lw-color-bg)" }}>
           <Button variant="primary" onClick={() => setOpen(true)}>Archive Midnight Dreams</Button>
           <Modal
             open={open}

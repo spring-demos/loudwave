@@ -237,6 +237,8 @@ export function FormPage() {
   const [title, setTitle] = useState("");
   const [notes, setNotes] = useState("");
   const [kind, setKind] = useState("single");
+  const [when, setWhen] = useState("2026-12-12");
+  const [immediate, setImmediate] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const titleError = submitted && title.trim().length === 0 ? "Title is required." : undefined;
   return (
@@ -270,6 +272,18 @@ export function FormPage() {
         <FormField label="Notes" htmlFor="release-notes" hint="Optional note for Sarah Lane.">
           <Textarea id="release-notes" value={notes} onChange={(event) => setNotes(event.target.value)} />
         </FormField>
+      </FormLayout>
+      <FormLayout title="Schedule" onSubmit={(event) => event.preventDefault()} actions={<Button variant="secondary" type="button">Save draft</Button>}>
+        <FormField label="Release date" htmlFor="release-date" hint="Stores go live at midnight UTC.">
+          <Input id="release-date" type="date" value={when} onChange={(event) => setWhen(event.target.value)} />
+        </FormField>
+        <div className={styles.switchRow}>
+          <div className={styles.switchCopy}>
+            <Text variant="label">Deliver immediately</Text>
+            <Text variant="caption" tone="secondary">Skip the queue once the audio and artwork are ready.</Text>
+          </div>
+          <Toggle checked={immediate} onChange={setImmediate} label="Deliver immediately" />
+        </div>
       </FormLayout>
     </div>
   );

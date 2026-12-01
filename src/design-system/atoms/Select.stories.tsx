@@ -20,6 +20,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Open: Story = {
+  parameters: { layout: "fullscreen" },
+  decorators: [(Story) => <MemoryRouter><div style={{ width: 320, margin: "var(--lw-space-16) auto" }}><Story /></div></MemoryRouter>],
   render: (args) => {
     function Demo() {
       const [value, setValue] = useState(String(args.value ?? "single"));
