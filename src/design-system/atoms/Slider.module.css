@@ -1,0 +1,2 @@
+.root { width: 100%; accent-color: var(--lw-color-text); }
+.root:focus-visible { outline: var(--lw-focus-ring); outline-offset: var(--lw-focus-offset); }

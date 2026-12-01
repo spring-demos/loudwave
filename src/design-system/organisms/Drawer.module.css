@@ -1,0 +1,4 @@
+.root { position: fixed; top: 0; right: 0; bottom: 0; width: min(100%, var(--lw-size-sidebar)); z-index: var(--lw-z-drawer); background: var(--lw-color-bg); border-left: var(--lw-border); padding: var(--lw-space-4); display: flex; flex-direction: column; gap: var(--lw-space-4); animation: slide var(--lw-dur-drawer) var(--lw-ease-drawer); }
+.head { display: flex; justify-content: space-between; align-items: center; }
+@keyframes slide { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .root { animation: none; } }

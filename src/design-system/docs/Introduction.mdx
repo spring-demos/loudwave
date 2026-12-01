@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Loudwave design system
+
+Loudwave is a dark analytics workspace. Every experiment, screen, and flow is built from this system. Do not invent a one-off control in a page.
+
+## Layers
+
+- Tokens: color, type, space, radius, border, z-index, motion, breakpoints, focus
+- Sub-atoms: Icon, Text, Divider
+- Atoms: buttons, fields, status, media
+- Molecules: fields with labels, menus, tabs, lists
+- Organisms: navigation, tables, charts, dialogs, drawers
+- Templates: full pages, plus blank frames for experiments
+
+Import from `src/design-system`:
+
+```tsx
+import { Button, DashboardPage, tokens } from "../design-system";
+```
+
+Prefer the layer barrels when you only need one layer:
+
+```tsx
+import { Button } from "../design-system/atoms";
+```
+
+## Rules
+
+- Colors, space, type, radius, and motion come from tokens. No raw hex and no one-off pixel sizes in pages or experiments.
+- Surfaces use borders. Do not add drop shadows.
+- Icons go through the Icon sub-atom, using `@hugeicons/core-free-icons` at stroke 1.5.
+- Copy uses real catalog data: Midnight Dreams, Sarah Lane, Electric Waves, Alexandra. Do not use placeholder text.
+- Motion is interruptible. Reduced motion keeps the final state and drops loops.

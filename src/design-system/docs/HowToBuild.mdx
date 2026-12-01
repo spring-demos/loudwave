@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="How to build an experiment" />
+
+# How to build an experiment
+
+1. Start from a template: `DashboardPage`, `ListPage`, `DetailPage`, `SettingsPage`, `FormPage`, or `EmptyPage`.
+2. Fill it with organisms (`DataTable`, `ChartCard`, `Drawer`, `FormLayout`) and molecules (`FormField`, `SegmentedControl`, `Accordion`).
+3. Pass catalog data from `src/data/model.ts`. Do not hardcode a new palette.
+4. Add a story next to the experiment so the motion can be checked: hover, press, keyboard focus, loading, empty, and error.
+5. Run `npm run typecheck`, `npm run lint`, `npm run build`, and `npm run build-storybook`.
+
+## Do
+
+- Use `var(--lw-motion-*)` durations and easings.
+- Keep focus rings visible.
+- Let a button label change from Save to Saving to Saved so the width can glide.
+
+## Do not
+
+- Reach for a new hex color.
+- Put a shadow on a card.
+- Draw an icon outside the Icon sub-atom.
+- Animate with ease-in. Curves in the motion tokens are ease-out.

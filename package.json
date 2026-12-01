@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1 --port 43123 --strictPort",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-token-usage.mjs",
     "lint:ox": "oxlint",
     "format": "prettier --write .",
     "preview": "vite preview --host 127.0.0.1 --port 43123 --strictPort",
@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
     "@storybook/react": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
     "@types/node": "^26.6.6",

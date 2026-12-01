@@ -1,0 +1,7 @@
+.scrim { position: fixed; inset: 0; z-index: var(--lw-z-modal); display: grid; align-items: start; justify-content: center; padding-top: var(--lw-space-16); }
+.panel { width: min(32rem, calc(100% - var(--lw-space-8))); background: var(--lw-color-surface); border: var(--lw-border); border-radius: var(--lw-radius-md); padding: var(--lw-space-3); transform-origin: top center; animation: pop var(--lw-dur-dialog) var(--lw-ease); }
+.input { width: 100%; height: var(--lw-size-field); border: var(--lw-border); border-radius: var(--lw-radius-sm); background: transparent; color: inherit; padding: 0 var(--lw-space-3); }
+.list { list-style: none; margin: var(--lw-space-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--lw-space-1); }
+.list span { color: var(--lw-color-text-secondary); }
+@keyframes pop { from { opacity: 0; transform: scale(var(--lw-enter-scale)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }

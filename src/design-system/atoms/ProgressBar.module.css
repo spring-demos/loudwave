@@ -1,0 +1,2 @@
+.track { height: var(--lw-space-1); border-radius: var(--lw-radius-full); background: color-mix(in srgb, var(--lw-color-text) 12%, transparent); overflow: hidden; }
+.bar { display: block; height: 100%; background: var(--lw-color-text); transition: width var(--lw-dur-unfold) var(--lw-ease); }

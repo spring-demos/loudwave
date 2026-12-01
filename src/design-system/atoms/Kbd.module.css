@@ -1,0 +1,1 @@
+.root { display: inline-flex; min-width: var(--lw-space-5); justify-content: center; padding: 0 var(--lw-space-1); border: var(--lw-border); border-radius: var(--lw-radius-xs); font-size: var(--lw-text-caption-size); font-family: inherit; }

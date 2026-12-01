@@ -1,0 +1,9 @@
+.group { display: flex; flex-direction: column; gap: var(--lw-space-2); }
+.item { display: inline-flex; align-items: center; gap: var(--lw-space-2); }
+.input { position: absolute; opacity: 0; }
+.dot { width: var(--lw-size-checkbox); height: var(--lw-size-checkbox); border: var(--lw-border); border-radius: var(--lw-radius-full); display: grid; place-items: center; transition: border-color var(--lw-dur-press) var(--lw-ease), transform var(--lw-dur-press) var(--lw-ease); }
+.dot::after { content: ""; width: var(--lw-space-2); height: var(--lw-space-2); border-radius: var(--lw-radius-full); background: var(--lw-color-text); transform: scale(0); transition: transform var(--lw-dur-press) var(--lw-ease); }
+.input:checked + .dot { border-color: var(--lw-color-text); }
+.input:checked + .dot::after { transform: scale(1); }
+.input:focus-visible + .dot { outline: var(--lw-focus-ring); outline-offset: var(--lw-focus-offset); }
+.item:active .dot { transform: scale(var(--lw-press-scale)); }

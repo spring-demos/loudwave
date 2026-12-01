@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { AppStateProvider } from "../../app/state.tsx";
@@ -18,7 +19,6 @@ import { Sidebar } from "./Sidebar.tsx";
 import { StorageCard } from "./StorageCard.tsx";
 import { TopTracksTable } from "./TopTracksTable.tsx";
 import { releases } from "../../data/model.ts";
-import { useState } from "react";
 
 const meta = {
   title: "Organisms/Catalog",

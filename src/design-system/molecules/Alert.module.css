@@ -1,0 +1,8 @@
+.root { display: flex; gap: var(--lw-space-3); padding: var(--lw-space-3); border: var(--lw-border); border-radius: var(--lw-radius-md); background: var(--lw-color-surface); animation: rise var(--lw-dur-list-in) var(--lw-ease); }
+.root p { margin: var(--lw-space-1) 0 0; color: var(--lw-color-text-secondary); }
+.info { color: var(--lw-color-status-info); }
+.success { color: var(--lw-color-status-success); }
+.warning { color: var(--lw-color-status-warning); }
+.danger { color: var(--lw-color-status-danger); }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--lw-rise)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .root { animation: none; } }

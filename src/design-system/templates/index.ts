@@ -5,3 +5,4 @@ export { InsightsTemplate } from "./InsightsTemplate.tsx";
 export { LibraryTemplate } from "./LibraryTemplate.tsx";
 export { StudioTemplate } from "./StudioTemplate.tsx";
 export { TrackDetailTemplate } from "./TrackDetailTemplate.tsx";
+export { DashboardPage, DetailPage, EmptyPage, FormPage, ListPage, SettingsPage } from "./ExperimentPages.tsx";

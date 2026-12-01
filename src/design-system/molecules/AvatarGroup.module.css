@@ -1,0 +1,1 @@
+.root { display: flex; } .root > * { margin-left: calc(var(--lw-space-2) * -1); border: var(--lw-border); border-radius: var(--lw-radius-full); } .root > *:first-child { margin-left: 0; } .more { display: grid; place-items: center; min-width: var(--lw-space-8); height: var(--lw-space-8); background: var(--lw-color-surface); font-size: var(--lw-text-caption-size); }

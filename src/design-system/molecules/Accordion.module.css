@@ -1,0 +1,12 @@
+.root { border: var(--lw-border); border-radius: var(--lw-radius-md); overflow: hidden; }
+.item + .item { border-top: var(--lw-border); }
+.heading { margin: 0; }
+.trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--lw-space-3); padding: var(--lw-space-3) var(--lw-space-4); border: 0; background: transparent; color: inherit; font: inherit; font-weight: var(--lw-font-weight-medium); text-align: left; }
+.trigger:focus-visible { outline: var(--lw-focus-ring); outline-offset: calc(var(--lw-focus-offset) * -1); }
+.chevron, .chevronOpen { display: inline-flex; transition: transform var(--lw-dur-chevron) var(--lw-ease); }
+.chevronOpen { transform: rotate(180deg); }
+.panel, .panelOpen { display: grid; transition: grid-template-rows var(--lw-dur-unfold) var(--lw-ease); }
+.panel { grid-template-rows: 0fr; }
+.panelOpen { grid-template-rows: 1fr; }
+.inner { overflow: hidden; padding: 0 var(--lw-space-4); color: var(--lw-color-text-secondary); opacity: 0; transition: opacity var(--lw-dur-unfold-fade) var(--lw-ease); }
+.panelOpen .inner { opacity: 1; padding-bottom: var(--lw-space-4); }

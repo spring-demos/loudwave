@@ -1,0 +1,3 @@
+.root, .hot { display: grid; justify-items: center; gap: var(--lw-space-2); padding: var(--lw-space-6); border: var(--lw-border); border-radius: var(--lw-radius-md); color: var(--lw-color-text-secondary); text-align: center; }
+.hot { border-color: var(--lw-color-text); color: var(--lw-color-text); }
+.root input, .hot input { position: absolute; width: 1px; height: 1px; opacity: 0; }

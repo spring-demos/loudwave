@@ -1,0 +1,39 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.visual {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.mark,
+.digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1em;
+}
+
+.digit {
+  overflow: hidden;
+}
+
+.reel {
+  display: flex;
+  flex-direction: column;
+}
+
+.reel span {
+  height: 1em;
+  line-height: 1em;
+}

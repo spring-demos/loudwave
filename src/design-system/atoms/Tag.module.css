@@ -1,0 +1,3 @@
+.root { display: inline-flex; align-items: center; gap: var(--lw-space-1); height: var(--lw-size-button-sm); padding: 0 var(--lw-space-2); border: var(--lw-border); border-radius: var(--lw-radius-full); font-size: var(--lw-text-caption-size); }
+.remove { display: grid; place-items: center; border: 0; background: transparent; color: inherit; border-radius: var(--lw-radius-full); }
+.remove:focus-visible { outline: var(--lw-focus-ring); }

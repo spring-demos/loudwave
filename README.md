@@ -17,7 +17,7 @@ The app serves at [http://127.0.0.1:43123](http://127.0.0.1:43123).
 npm run storybook
 ```
 
-Storybook serves at [http://127.0.0.1:6007](http://127.0.0.1:6007). `npm run build-storybook` writes a static build to `storybook-static/`.
+Storybook serves at [http://127.0.0.1:6007](http://127.0.0.1:6007). Pushes to `main` publish it at [https://spring-demos.github.io/loudwave/](https://spring-demos.github.io/loudwave/).
 
 ```bash
 npm run typecheck
