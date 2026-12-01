@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "../atoms/index.ts";
+import { Button, Textarea } from "../atoms/index.ts";
+import { FormField, ListRow } from "../molecules/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { Drawer } from "./Drawer.tsx";
 import styles from "./Drawer.module.css";
@@ -36,6 +37,15 @@ export const Play: Story = {
             }
           >
             <Text variant="body">Sarah Lane recorded the vocal in one take. The bridge guitar is Omar Haddad.</Text>
+            <FormField label="Notes" htmlFor="drawer-notes" hint="Only Alexandra and the credited players can read this.">
+              <Textarea id="drawer-notes" defaultValue="Keep the vocal dry. The room already has enough air." />
+            </FormField>
+            <div className={styles.meta}>
+              <Text variant="label">Activity</Text>
+              <ListRow title="Vocal approved" meta="Sarah Lane · Nov 28" />
+              <ListRow title="Bridge guitar added" meta="Omar Haddad · Nov 26" />
+              <ListRow title="Mix bounced" meta="Alexandra · Nov 24" />
+            </div>
             <div className={styles.meta}>
               {facts.map((fact) => (
                 <div key={fact.label} className={styles.metaRow}>

@@ -23,9 +23,10 @@ type Props<T extends { id: string }> = {
   caption: string;
   status?: Status;
   density?: "regular" | "compact";
+  removingId?: string;
 };
 
-export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready", density = "regular" }: Props<T>) {
+export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready", density = "regular", removingId }: Props<T>) {
   const [sort, setSort] = useState<{ id: string; dir: "asc" | "desc" } | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const ordered = useMemo(() => {
@@ -97,19 +98,21 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
                     </tr>
                   ))
                 : ordered.map((row) => (
-                    <tr key={row.id} className={styles.row} data-selected={selected.includes(row.id) || undefined}>
+                    <tr key={row.id} className={styles.row} data-selected={selected.includes(row.id) || undefined} data-leaving={removingId === row.id || undefined}>
                       <td className={styles.check}>
-                        <Checkbox
-                          ariaLabel={`Select ${columns[0] ? String(columns[0].sort?.(row) ?? row.id) : row.id}`}
-                          checked={selected.includes(row.id)}
-                          onChange={(checked) =>
-                            setSelected((current) => (checked ? [...current, row.id] : current.filter((id) => id !== row.id)))
-                          }
-                        />
+                        <div className={styles.shrink}>
+                          <Checkbox
+                            ariaLabel={`Select ${columns[0] ? String(columns[0].sort?.(row) ?? row.id) : row.id}`}
+                            checked={selected.includes(row.id)}
+                            onChange={(checked) =>
+                              setSelected((current) => (checked ? [...current, row.id] : current.filter((id) => id !== row.id)))
+                            }
+                          />
+                        </div>
                       </td>
                       {columns.map((column) => (
                         <td key={column.id} className={column.align === "end" ? styles.end : undefined}>
-                          {column.cell(row)}
+                          <div className={styles.shrink}>{column.cell(row)}</div>
                         </td>
                       ))}
                     </tr>

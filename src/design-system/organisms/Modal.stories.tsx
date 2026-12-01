@@ -20,7 +20,7 @@ export const Play: Story = {
       const [open, setOpen] = useState(true);
       return (
         <div style={{ minHeight: "100vh", padding: "var(--lw-space-8)", background: "var(--lw-color-bg)" }}>
-          <Button variant="primary" onClick={() => setOpen(true)}>Archive Midnight Dreams</Button>
+          <Button variant="secondary" onClick={() => setOpen(true)}>Archive Midnight Dreams</Button>
           <Modal
             open={open}
             title="Archive this single?"

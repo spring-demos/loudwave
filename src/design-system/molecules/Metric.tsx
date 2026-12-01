@@ -13,13 +13,15 @@ type Props = {
 export function Metric({ label, value, delta, hint }: Props) {
   return (
     <article className={styles.card}>
-      <Text variant="label" tone="secondary">
-        {label}
-      </Text>
-      <div className={styles.row}>
-        <Text variant="metric">{value}</Text>
+      <div className={styles.top}>
+        <Text variant="label" tone="secondary">
+          {label}
+        </Text>
         {delta !== undefined ? <Delta value={delta} /> : null}
       </div>
+      <Text variant="metric" className={styles.value}>
+        {value}
+      </Text>
       {hint ? (
         <Text variant="caption" tone="secondary">
           {hint}

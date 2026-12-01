@@ -1,6 +1,7 @@
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../cn.ts";
+import { focusQuiet } from "../motion/focusQuiet.ts";
 import { Icon } from "../sub-atoms/index.ts";
 import styles from "./Select.module.css";
 
@@ -48,14 +49,13 @@ export function Select({
 
   useEffect(() => {
     if (!open) return;
-    const option = root.current?.querySelector<HTMLButtonElement>("[data-active='true']");
-    option?.focus();
-  }, [open, cursor]);
+    focusQuiet(root.current?.querySelector<HTMLElement>("[role='listbox']"));
+  }, [open]);
 
   const choose = (next: string) => {
     onChange?.({ target: { value: next } });
     setOpen(false);
-    trigger.current?.focus();
+    focusQuiet(trigger.current);
   };
 
   const move = (delta: number) => {

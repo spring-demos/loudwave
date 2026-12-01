@@ -1,6 +1,7 @@
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "../atoms/index.ts";
+import { focusQuiet } from "../motion/focusQuiet.ts";
 import { usePresence } from "../motion/usePresence.ts";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./Modal.module.css";
@@ -20,7 +21,7 @@ export function Modal({ open, title, onClose, children, footer }: Props) {
   useEffect(() => {
     if (!open || !presence.mounted) return;
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    focusQuiet(dialogRef.current?.querySelector<HTMLButtonElement>("button"));
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };

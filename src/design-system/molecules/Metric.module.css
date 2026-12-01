@@ -9,9 +9,16 @@
   min-width: 0;
 }
 
-.row {
+.top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--lw-space-3);
+  gap: var(--lw-space-2);
+  min-width: 0;
+}
+
+.value {
+  font-size: var(--lw-text-display-size);
+  line-height: var(--lw-text-display-line);
+  min-width: 0;
 }

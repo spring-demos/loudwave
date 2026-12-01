@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { IconButton } from "../atoms/index.ts";
+import { focusQuiet } from "../motion/focusQuiet.ts";
 import { usePresence } from "../motion/usePresence.ts";
 import { Text } from "../sub-atoms/index.ts";
 import styles from "./Drawer.module.css";
@@ -24,7 +25,7 @@ export function Drawer({
 
   useEffect(() => {
     if (!open || !presence.mounted) return;
-    panel.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    focusQuiet(panel.current?.querySelector<HTMLButtonElement>("button"));
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };

@@ -7,8 +7,8 @@
   padding: var(--lw-space-8);
 }
 
-.card {
-  width: min(100%, 480px);
+.card,
+.tableCard {
   display: flex;
   flex-direction: column;
   gap: var(--lw-space-4);
@@ -16,6 +16,25 @@
   border: var(--lw-border);
   border-radius: var(--lw-radius-md);
   background: var(--lw-color-bg);
+}
+
+.card {
+  width: min(100%, 480px);
+}
+
+.tableCard {
+  width: min(100%, 840px);
+}
+
+.narrow {
+  width: min(100%, 320px);
+  margin: 0 auto;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-3);
 }
 
 .rows {

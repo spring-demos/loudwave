@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { formatCount, sum } from "../../data/format.ts";
 import { countries, rangeDelta, releases, seriesFor, type RangeId } from "../../data/model.ts";
 import { presentTracks } from "../catalog.ts";
-import { Button, Cover, Input, Meter, NumberTicker, Select, Textarea, Toggle } from "../atoms/index.ts";
+import { Button, Cover, DatePicker, Input, Meter, NumberTicker, Select, Textarea, Toggle } from "../atoms/index.ts";
 import { DropdownMenu, FormField, ListRow, Metric, Pagination, SearchField, SegmentedControl, Tabs } from "../molecules/index.ts";
 import { ChartCard, DataTable, FormLayout, Header, type Column } from "../organisms/index.ts";
 import tableStyles from "../organisms/DataTable.module.css";
@@ -177,22 +177,16 @@ export function SettingsPage() {
     setLabel("Save");
   };
   return (
-    <div className={styles.page}>
+    <form
+      className={styles.page}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setLabel("Saving");
+        window.setTimeout(() => setLabel("Saved"), motion.morphLabel + motion.morphIcon);
+      }}
+    >
       <Header title="Settings" description="Account preferences for Alexandra." />
-      <FormLayout
-        title="Profile"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setLabel("Saving");
-          window.setTimeout(() => setLabel("Saved"), motion.morphLabel + motion.morphIcon);
-        }}
-        actions={
-          <>
-            <Button variant="secondary" type="button" onClick={reset}>Cancel</Button>
-            <Button variant="primary" loading={label === "Saving"}>{label}</Button>
-          </>
-        }
-      >
+      <FormLayout title="Profile">
         <FormField label="Email" htmlFor="settings-email" hint="Used for payout notices.">
           <Input id="settings-email" value={email} onChange={(event) => setEmail(event.target.value)} />
         </FormField>
@@ -213,11 +207,7 @@ export function SettingsPage() {
           <Toggle checked={digest} onChange={setDigest} label="Weekly email report" />
         </div>
       </FormLayout>
-      <FormLayout
-        title="Payouts"
-        onSubmit={(event) => event.preventDefault()}
-        actions={<Button variant="secondary" type="button">View statements</Button>}
-      >
+      <FormLayout title="Payouts">
         <FormField label="Payout account" htmlFor="payout-account" hint="Deposits land here on the 15th.">
           <Input id="payout-account" value="Alexandra · ···· 1842" readOnly />
         </FormField>
@@ -229,7 +219,11 @@ export function SettingsPage() {
           <Toggle checked={statements} onChange={setStatements} label="Payout statements" />
         </div>
       </FormLayout>
-    </div>
+      <div className={styles.footerBar}>
+        <Button variant="secondary" type="button" onClick={reset}>Cancel</Button>
+        <Button variant="primary" type="submit" loading={label === "Saving"}>{label}</Button>
+      </div>
+    </form>
   );
 }
 
@@ -242,21 +236,15 @@ export function FormPage() {
   const [submitted, setSubmitted] = useState(false);
   const titleError = submitted && title.trim().length === 0 ? "Title is required." : undefined;
   return (
-    <div className={styles.page}>
+    <form
+      className={styles.page}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(true);
+      }}
+    >
       <Header title="New release" description="Deliver a single without leaving the design system." />
-      <FormLayout
-        title="Single"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setSubmitted(true);
-        }}
-        actions={
-          <>
-            <Button variant="secondary" type="button">Cancel</Button>
-            <Button variant="primary" type="submit">Deliver</Button>
-          </>
-        }
-      >
+      <FormLayout title="Single">
         <FormField label="Title" htmlFor="release-title" error={titleError} hint={titleError ? undefined : "Shown on every store."}>
           <Input id="release-title" value={title} invalid={Boolean(titleError)} onChange={(event) => setTitle(event.target.value)} placeholder="Midnight Dreams" />
         </FormField>
@@ -273,9 +261,9 @@ export function FormPage() {
           <Textarea id="release-notes" value={notes} onChange={(event) => setNotes(event.target.value)} />
         </FormField>
       </FormLayout>
-      <FormLayout title="Schedule" onSubmit={(event) => event.preventDefault()} actions={<Button variant="secondary" type="button">Save draft</Button>}>
+      <FormLayout title="Schedule">
         <FormField label="Release date" htmlFor="release-date" hint="Stores go live at midnight UTC.">
-          <Input id="release-date" type="date" value={when} onChange={(event) => setWhen(event.target.value)} />
+          <DatePicker id="release-date" aria-label="Release date" value={when} onChange={setWhen} />
         </FormField>
         <div className={styles.switchRow}>
           <div className={styles.switchCopy}>
@@ -285,7 +273,12 @@ export function FormPage() {
           <Toggle checked={immediate} onChange={setImmediate} label="Deliver immediately" />
         </div>
       </FormLayout>
-    </div>
+      <div className={styles.footerBar}>
+        <Button variant="secondary" type="button" onClick={() => setSubmitted(false)}>Cancel</Button>
+        <Button variant="secondary" type="button">Save draft</Button>
+        <Button variant="primary" type="submit">Deliver</Button>
+      </div>
+    </form>
   );
 }
 

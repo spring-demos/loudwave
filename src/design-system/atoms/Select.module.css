@@ -107,9 +107,9 @@
   background: color-mix(in srgb, var(--lw-color-text) 8%, transparent);
 }
 
+.option:focus,
 .option:focus-visible {
-  outline: var(--lw-focus-ring);
-  outline-offset: var(--lw-focus-offset);
+  outline: none;
 }
 
 .check {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, NumberTicker, Select, Skeleton, Toggle } from "../atoms/index.ts";
-import { Accordion, DropdownMenu, SegmentedControl, ToastProvider, useToast } from "../molecules/index.ts";
-import { Drawer, Modal } from "../organisms/index.ts";
+import { Button, Cover, DatePicker, NumberTicker, Select, Skeleton, Toggle } from "../atoms/index.ts";
+import { presentTracks } from "../catalog.ts";
+import { Accordion, DropdownMenu, Metric, SegmentedControl, ToastProvider, useToast } from "../molecules/index.ts";
+import { DataTable, Drawer, Modal, type Column } from "../organisms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { motion } from "../tokens/motion.ts";
 import styles from "./MotionShowcase.module.css";
@@ -17,6 +18,7 @@ const schedule = [
   { id: "accordion", ms: beat + motion.unfold + beat + motion.unfold + settle },
   { id: "dropdown", ms: beat + motion.pop + beat + motion.pop + settle },
   { id: "select", ms: beat + motion.unfold + beat + motion.unfold + settle },
+  { id: "date", ms: beat + motion.unfold + beat + motion.unfold + settle },
   { id: "dialog", ms: beat + motion.dialog + motion.duration * 4 + motion.dialog + settle },
   { id: "drawer", ms: beat + motion.drawer + motion.duration * 4 + motion.drawer + settle },
   { id: "rows", ms: beat + motion.rowHeight + settle },
@@ -163,7 +165,7 @@ function DialogScene() {
   }, []);
   return (
     <>
-      <Button variant="primary">Archive Midnight Dreams</Button>
+      <Button variant="secondary">Archive Midnight Dreams</Button>
       <Modal
         open={open}
         title="Archive this single?"
@@ -205,37 +207,65 @@ function DrawerScene() {
   );
 }
 
-function RowScene() {
-  const [leaving, setLeaving] = useState(false);
-  const [gone, setGone] = useState(false);
+const demoRows = presentTracks().slice(0, 4);
+
+function DateScene() {
+  const [value, setValue] = useState("2026-12-12");
   useEffect(() => {
+    const click = () => document.getElementById("motion-date")?.querySelector("button")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     const timers = [
-      window.setTimeout(() => setLeaving(true), beat),
-      window.setTimeout(() => setGone(true), beat + motion.rowHeight),
+      window.setTimeout(click, beat),
+      window.setTimeout(click, beat + motion.unfold + beat),
     ];
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, []);
-  const items = ["Midnight Dreams", "Electric Waves", "Golden Hour Drive"];
   return (
-    <div className={styles.rows}>
-      {items.map((title) => {
-        if (title === "Electric Waves" && gone) return null;
-        return (
-          <div key={title} className={styles.row} data-leaving={title === "Electric Waves" && leaving}>
-            <div className={styles.rowClip}>
-              <div style={{ padding: "var(--lw-space-3) var(--lw-space-4)" }}>
-                <Text variant="label">{title}</Text>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+    <div id="motion-date" className={styles.narrow}>
+      <DatePicker aria-label="Release date" value={value} onChange={setValue} />
     </div>
   );
 }
 
+function RowScene() {
+  const [tableRows, setTableRows] = useState(demoRows);
+  const [removingId, setRemovingId] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const id = demoRows[1]?.id;
+    if (!id) return;
+    const timers = [
+      window.setTimeout(() => setRemovingId(id), beat),
+      window.setTimeout(() => {
+        setRemovingId(undefined);
+        setTableRows((current) => current.filter((row) => row.id !== id));
+      }, beat + motion.rowHeight),
+    ];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+  const columns: Column<(typeof demoRows)[number]>[] = [
+    {
+      id: "title",
+      header: "Track",
+      cell: (row) => (
+        <span className={styles.track}>
+          <Cover src={row.cover} alt="" size={36} />
+          <span>
+            <Text variant="label">{row.title}</Text>
+            <Text variant="caption" tone="secondary">{row.artist}</Text>
+          </span>
+        </span>
+      ),
+    },
+    { id: "streams", header: "Streams", align: "end", cell: (row) => row.streams.toLocaleString("en-US") },
+  ];
+  return <DataTable density="compact" caption="Tracks" rows={tableRows} columns={columns} removingId={removingId} />;
+}
+
 function TickerScene() {
-  return <NumberTicker value={145119} />;
+  return (
+    <div className={styles.narrow}>
+      <Metric label="Streams" value={<NumberTicker value={145119} />} delta={12} hint="All time" />
+    </div>
+  );
 }
 
 function SkeletonScene() {
@@ -286,6 +316,7 @@ const scenes = {
   accordion: AccordionScene,
   dropdown: DropdownScene,
   select: SelectScene,
+  date: DateScene,
   dialog: DialogScene,
   drawer: DrawerScene,
   rows: RowScene,
@@ -316,7 +347,7 @@ function Player() {
   const Scene = scenes[step.id];
   return (
     <div className={styles.screen}>
-      <div className={styles.card}>
+      <div className={step.id === "rows" ? styles.tableCard : styles.card}>
         {playing ? <Scene /> : <Button variant="primary">Save</Button>}
       </div>
     </div>

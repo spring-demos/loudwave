@@ -3,6 +3,7 @@ export { Badge } from "./Badge.tsx";
 export { Button, type ButtonSize, type ButtonVariant } from "./Button.tsx";
 export { Checkbox } from "./Checkbox.tsx";
 export { Cover } from "./Cover.tsx";
+export { DatePicker } from "./DatePicker.tsx";
 export { Delta } from "./Delta.tsx";
 export { Flag, type CountryCode } from "./Flag.tsx";
 export { IconButton } from "./IconButton.tsx";

@@ -22,7 +22,7 @@ export function AppShell() {
           <IconButton icon={Menu01Icon} label="Open menu" onClick={() => setOpen(true)} />
           <Text variant="name">Loudwave</Text>
         </div>
-        <div id="content">
+        <div id="content" className={styles.content}>
           <Outlet />
         </div>
       </div>

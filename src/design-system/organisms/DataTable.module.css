@@ -27,6 +27,31 @@
   vertical-align: middle;
 }
 
+.shrink {
+  max-height: 4rem;
+  overflow: hidden;
+  transition:
+    max-height var(--lw-dur-row-height) var(--lw-ease),
+    opacity var(--lw-dur-row-fade) var(--lw-ease);
+}
+
+.row td {
+  transition:
+    padding-top var(--lw-dur-row-height) var(--lw-ease),
+    padding-bottom var(--lw-dur-row-height) var(--lw-ease);
+}
+
+.row[data-leaving] .shrink {
+  max-height: 0;
+  opacity: 0;
+}
+
+.row[data-leaving] td {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-color: transparent;
+}
+
 .row:hover td {
   background: color-mix(in srgb, var(--lw-color-text) 4%, transparent);
 }
