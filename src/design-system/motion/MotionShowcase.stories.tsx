@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { AppStateProvider } from "../../app/state.tsx";
 import { Button, Cover, DatePicker, NumberTicker, Select, Skeleton, Toggle } from "../atoms/index.ts";
 import { presentTracks } from "../catalog.ts";
-import { Accordion, DropdownMenu, SegmentedControl, ToastProvider, useToast } from "../molecules/index.ts";
+import { Accordion, Crossfade, DropdownMenu, SegmentedControl, ToastProvider, useToast } from "../molecules/index.ts";
 import { DataTable, Drawer, Modal, type Column } from "../organisms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
 import { AppShell } from "../templates/AppShell.tsx";
@@ -68,7 +68,6 @@ function Showcase() {
   const [pressed, setPressed] = useState(false);
   const [on, setOn] = useState(false);
   const [segment, setSegment] = useState("7d");
-  const [menuNote, setMenuNote] = useState("");
   const [release, setRelease] = useState("single");
   const [date, setDate] = useState("2026-12-12");
   const [dialog, setDialog] = useState(false);
@@ -99,10 +98,14 @@ function Showcase() {
     stopRef.current = false;
     const stop = () => stopRef.current;
     const shots: Shot[] = [];
+    const cues: Shot[] = [];
     const started = performance.now();
     const mark = (id: string) => shots.push({ id, at: Math.round(performance.now() - started) });
+    const cue = (id: string) => cues.push({ id, at: Math.round(performance.now() - started) });
     const publish = () => {
-      (window as unknown as { __motionShots?: Shot[]; __motionDone?: boolean }).__motionShots = shots;
+      const page = window as unknown as { __motionShots?: Shot[]; __motionCues?: Shot[]; __motionDone?: boolean };
+      page.__motionShots = shots;
+      page.__motionCues = cues;
     };
 
     const go = async (selector: string, match?: (el: HTMLElement) => boolean, bias = 0.5) => {
@@ -133,13 +136,16 @@ function Showcase() {
       setBeat("switch");
       setOn(false);
       await sleep(HOLD, stop);
-      await go("[data-shot='switch']");
-      setOn(true);
+      await go("[data-shot='switch'] button", undefined, 0.22);
+      cue("switch-press");
+      document.querySelector<HTMLButtonElement>("[data-shot='switch'] button")?.click();
       await sleep(motion.switchThumb, stop);
+      document.querySelector<HTMLButtonElement>("[data-shot='switch'] button")?.blur();
+      setCursor((current) => ({ ...current, y: Math.max(24, current.y - 56), down: false }));
       mark("switch");
       await sleep(OPEN, stop);
-      await go("[data-shot='switch']");
-      setOn(false);
+      await go("[data-shot='switch'] button", undefined, 0.22);
+      document.querySelector<HTMLButtonElement>("[data-shot='switch'] button")?.click();
       await sleep(motion.switchThumb + AFTER, stop);
 
       setBeat("segmented");
@@ -166,7 +172,6 @@ function Showcase() {
       await sleep(motion.unfold + AFTER, stop);
 
       setBeat("dropdown");
-      setMenuNote("");
       await sleep(HOLD, stop);
       await go("#motion-menu button", undefined, 0.82);
       document.querySelector<HTMLButtonElement>("#motion-menu button")?.click();
@@ -174,8 +179,11 @@ function Showcase() {
       mark("dropdown");
       await sleep(OPEN, stop);
       await go("[role='menuitem']");
+      cue("dropdown-choose");
       document.querySelector<HTMLButtonElement>("[role='menuitem']")?.click();
-      await sleep(motion.pop + AFTER, stop);
+      await sleep(motion.listIn + 800, stop);
+      dismiss("motion-opened");
+      await sleep(motion.listIn, stop);
 
       setBeat("select");
       setRelease("single");
@@ -198,6 +206,7 @@ function Showcase() {
       mark("date");
       await sleep(OPEN, stop);
       await go("[role='gridcell']", (el) => el.textContent?.trim() === "18" && !el.hasAttribute("data-outside"));
+      cue("date-close");
       Array.from(document.querySelectorAll<HTMLButtonElement>("[role='gridcell']")).find((el) => el.textContent?.trim() === "18" && !el.hasAttribute("data-outside"))?.click();
       await sleep(motion.unfold + AFTER, stop);
 
@@ -230,6 +239,7 @@ function Showcase() {
       setRemovingId(undefined);
       await sleep(HOLD, stop);
       await go("[data-shot='row']");
+      cue("row-leave");
       setRemovingId(demoRows[1]?.id);
       await sleep(motion.rowHeight, stop);
       setRemovingId(undefined);
@@ -252,6 +262,7 @@ function Showcase() {
       await go("[data-shot='shimmer']");
       mark("shimmer");
       await sleep(1000, stop);
+      cue("shimmer-swap");
       setReady(true);
       await sleep(OPEN + AFTER, stop);
 
@@ -261,10 +272,11 @@ function Showcase() {
       const id = push("Midnight Dreams is live");
       await sleep(motion.listIn, stop);
       mark("toast");
-      await sleep(OPEN, stop);
-      await go("[data-shot='toast-note']");
+      await sleep(1500, stop);
+      cue("toast-exit");
       dismiss(id);
-      await sleep(motion.listIn + AFTER, stop);
+      await sleep(motion.listIn, stop);
+      await sleep(1000, stop);
       publish();
       (window as unknown as { __motionDone?: boolean }).__motionDone = true;
     };
@@ -343,9 +355,8 @@ function Showcase() {
           <div className={styles.menuBeat} id="motion-menu">
             <DropdownMenu
               label="Release actions"
-              items={[{ id: "open", label: "Open Midnight Dreams", onSelect: () => setMenuNote("Opened Midnight Dreams") }]}
+              items={[{ id: "open", label: "Open Midnight Dreams", onSelect: () => push("Opened Midnight Dreams", "motion-opened") }]}
             />
-            {menuNote ? <Text variant="body">{menuNote}</Text> : null}
           </div>
         </div>
       ) : null}
@@ -427,19 +438,20 @@ function Showcase() {
       {beat === "shimmer" ? (
         <div className={styles.center}>
           <div className={styles.stack} data-shot="shimmer">
-            {ready ? (
-              <>
-                <Text variant="title">Midnight Dreams</Text>
-                <Text variant="body" tone="secondary">145,119 streams</Text>
-                <Text variant="caption" tone="secondary">Sarah Lane</Text>
-              </>
-            ) : (
-              <>
-                <Skeleton height={36} width={280} />
-                <Skeleton height={18} width={360} />
-                <Skeleton height={18} width={220} />
-              </>
-            )}
+            <Crossfade
+              ready={ready}
+              skeleton={
+                <>
+                  <Skeleton height={36} width={280} />
+                  <Skeleton height={18} width={360} />
+                  <Skeleton height={18} width={220} />
+                </>
+              }
+            >
+              <Text variant="title">Midnight Dreams</Text>
+              <Text variant="body" tone="secondary">145,119 streams</Text>
+              <Text variant="caption" tone="secondary">Sarah Lane</Text>
+            </Crossfade>
           </div>
         </div>
       ) : null}

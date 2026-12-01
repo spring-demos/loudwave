@@ -1,5 +1,5 @@
 import { ArrowDown01Icon, ArrowUp01Icon, ArrowUpDownIcon, SearchIcon } from "@hugeicons/core-free-icons";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type TransitionEvent } from "react";
 import { Button, Checkbox, Skeleton } from "../atoms/index.ts";
 import { Alert, EmptyState } from "../molecules/index.ts";
 import { Text } from "../sub-atoms/index.ts";
@@ -24,9 +24,10 @@ type Props<T extends { id: string }> = {
   status?: Status;
   density?: "regular" | "compact";
   removingId?: string;
+  onRemoved?: (id: string) => void;
 };
 
-export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready", density = "regular", removingId }: Props<T>) {
+export function DataTable<T extends { id: string }>({ columns, rows, caption, status = "ready", density = "regular", removingId, onRemoved }: Props<T>) {
   const [sort, setSort] = useState<{ id: string; dir: "asc" | "desc" } | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const ordered = useMemo(() => {
@@ -44,6 +45,27 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
   }, [columns, rows, sort]);
 
   const allSelected = ordered.length > 0 && selected.length === ordered.length;
+  const removed = useRef<string | null>(null);
+
+  useEffect(() => {
+    removed.current = null;
+    if (!removingId || !onRemoved) return;
+    const timer = window.setTimeout(() => {
+      if (removed.current === removingId) return;
+      removed.current = removingId;
+      onRemoved(removingId);
+    }, 520);
+    return () => window.clearTimeout(timer);
+  }, [onRemoved, removingId]);
+
+  const finishRemove = (event: TransitionEvent<HTMLTableRowElement>) => {
+    if (event.propertyName !== "grid-template-rows" || event.target !== event.currentTarget || !removingId || !onRemoved) return;
+    if (removed.current === removingId) return;
+    removed.current = removingId;
+    onRemoved(removingId);
+  };
+
+  const columnsTemplate = ["var(--lw-space-10)", ...columns.map((column) => (column.align === "end" ? "max-content" : "minmax(8rem, 1fr)"))].join(" ");
 
   return (
     <section className={cn(panel.panel, density === "compact" && styles.compact)} aria-label={caption}>
@@ -63,10 +85,10 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
       ) : null}
       {status === "loading" || status === "ready" ? (
         <div className={styles.wrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.check}>
+          <table className={styles.table} role="table" style={{ "--lw-table-cols": columnsTemplate } as CSSProperties}>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th className={styles.check} role="columnheader">
                   <Checkbox
                     ariaLabel="Select all rows"
                     checked={allSelected}
@@ -78,7 +100,7 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
                   const active = sort?.id === column.id;
                   const icon = !active ? ArrowUpDownIcon : sort.dir === "asc" ? ArrowUp01Icon : ArrowDown01Icon;
                   return (
-                    <th key={column.id} className={column.align === "end" ? styles.end : undefined} aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
+                    <th key={column.id} role="columnheader" className={column.align === "end" ? styles.end : undefined} aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
                       <Button variant="ghost" size="small" className={styles.sort} icon={icon} onClick={() => setSort((current) => ({ id: column.id, dir: current?.id === column.id && current.dir === "asc" ? "desc" : "asc" }))}>
                         {column.header}
                       </Button>
@@ -87,20 +109,27 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
                 })}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {status === "loading"
                 ? Array.from({ length: 5 }, (_, index) => (
-                    <tr key={index}>
-                      <td className={styles.check}><Skeleton width={16} height={16} /></td>
+                    <tr key={index} role="row" className={styles.bodyRow}>
+                      <td className={styles.check} role="cell"><div className={styles.clip}><Skeleton width={16} height={16} /></div></td>
                       {columns.map((column) => (
-                        <td key={column.id}><Skeleton width={column.align === "end" ? 72 : 160} height={16} /></td>
+                        <td key={column.id} role="cell"><div className={styles.clip}><Skeleton width={column.align === "end" ? 72 : 160} height={16} /></div></td>
                       ))}
                     </tr>
                   ))
                 : ordered.map((row) => (
-                    <tr key={row.id} className={styles.row} data-selected={selected.includes(row.id) || undefined} data-leaving={removingId === row.id || undefined}>
-                      <td className={styles.check}>
-                        <div className={styles.shrink}>
+                    <tr
+                      key={row.id}
+                      role="row"
+                      className={styles.bodyRow}
+                      data-selected={selected.includes(row.id) || undefined}
+                      data-leaving={removingId === row.id || undefined}
+                      onTransitionEnd={finishRemove}
+                    >
+                      <td className={styles.check} role="cell">
+                        <div className={styles.clip}>
                           <Checkbox
                             ariaLabel={`Select ${columns[0] ? String(columns[0].sort?.(row) ?? row.id) : row.id}`}
                             checked={selected.includes(row.id)}
@@ -111,8 +140,8 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
                         </div>
                       </td>
                       {columns.map((column) => (
-                        <td key={column.id} className={column.align === "end" ? styles.end : undefined}>
-                          <div className={styles.shrink}>{column.cell(row)}</div>
+                        <td key={column.id} role="cell" className={column.align === "end" ? styles.end : undefined}>
+                          <div className={styles.clip}>{column.cell(row)}</div>
                         </td>
                       ))}
                     </tr>

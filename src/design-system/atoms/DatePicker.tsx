@@ -112,9 +112,7 @@ export function DatePicker({ id, value, onChange, "aria-label": ariaLabel = "Dat
           <Icon icon={ArrowDown01Icon} size={16} />
         </span>
       </button>
-      <div className={styles.panel} data-open={open} inert={open ? undefined : true}>
-        <div className={styles.clip}>
-          <div id={panelId} className={styles.calendar} role="dialog" aria-label={ariaLabel}>
+      <div id={panelId} className={styles.panel} role="dialog" aria-label={ariaLabel} data-open={open} inert={open ? undefined : true}>
             <div className={styles.nav}>
               <IconButton
                 icon={ArrowLeft01Icon}
@@ -173,8 +171,6 @@ export function DatePicker({ id, value, onChange, "aria-label": ariaLabel = "Dat
                 );
               })}
             </div>
-          </div>
-        </div>
       </div>
     </div>
   );

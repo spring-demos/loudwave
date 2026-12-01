@@ -1,14 +1,39 @@
 .root {
+  appearance: none;
   width: var(--lw-size-switch-w);
   height: var(--lw-size-switch-h);
   border-radius: var(--lw-radius-full);
   border: var(--lw-border);
-  background: transparent;
+  background-color: transparent;
   padding: var(--lw-border-width);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  transition: background-color var(--lw-dur-switch-track) var(--lw-ease), border-color var(--lw-dur-switch-track) var(--lw-ease);
+  overflow: hidden;
+  color: var(--lw-color-text);
+  transition:
+    background-color var(--lw-dur-switch-track) var(--lw-ease),
+    border-color var(--lw-dur-switch-track) var(--lw-ease);
+}
+
+button.root,
+button.root:hover,
+button.root:focus,
+button.root:focus-visible,
+button.root:active {
+  background-color: transparent;
+  border-color: var(--lw-color-border);
+  color: var(--lw-color-text);
+}
+
+button.root.on,
+button.root.on:hover,
+button.root.on:focus,
+button.root.on:focus-visible,
+button.root.on:active {
+  background-color: var(--lw-color-text);
+  border-color: var(--lw-color-text);
+  color: var(--lw-color-bg);
 }
 
 .root:focus-visible {
@@ -16,12 +41,10 @@
   outline-offset: var(--lw-focus-offset);
 }
 
-.on {
-  background: var(--lw-color-text);
-  border-color: var(--lw-color-text);
-}
-
-.root:disabled {
+.root:disabled,
+.root:disabled:hover,
+.root:disabled:focus,
+.root:disabled:active {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -30,7 +53,7 @@
   width: var(--lw-size-switch-thumb);
   height: var(--lw-size-switch-thumb);
   border-radius: var(--lw-radius-full);
-  background: var(--lw-color-text);
+  background-color: var(--lw-color-text);
   transform: translateX(0);
   transition:
     transform var(--lw-dur-switch-thumb) var(--lw-ease),
@@ -38,11 +61,35 @@
     background-color var(--lw-dur-switch-track) var(--lw-ease);
 }
 
-.on .knob {
+button.root .knob,
+button.root:hover .knob,
+button.root:focus .knob,
+button.root:focus-visible .knob,
+button.root:active .knob {
+  background-color: var(--lw-color-text);
+  transform: translateX(0);
+}
+
+button.root.on .knob,
+button.root.on:hover .knob,
+button.root.on:focus .knob,
+button.root.on:focus-visible .knob,
+button.root.on:active .knob {
+  background-color: var(--lw-color-bg);
   transform: translateX(var(--lw-switch-travel));
-  background: var(--lw-color-bg);
 }
 
 .root:active:not(:disabled) .knob {
   width: calc(var(--lw-size-switch-thumb) + var(--lw-space-1));
+}
+
+button.root.on:active:not(:disabled) .knob {
+  transform: translateX(calc(var(--lw-switch-travel) - var(--lw-space-1)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .knob {
+    transition: none;
+  }
 }
