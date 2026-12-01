@@ -1,0 +1,87 @@
+.figure {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.svg:focus {
+  outline: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--lw-color-text);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.area {
+  fill: color-mix(in srgb, var(--lw-color-text) 8%, transparent);
+  stroke: none;
+}
+
+.grid {
+  stroke: var(--lw-color-border);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--lw-color-text-secondary);
+  font-size: 11px;
+  font-family: var(--lw-font-family);
+}
+
+.peak {
+  fill: var(--lw-color-text);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--lw-font-family);
+}
+
+.draw {
+  path-length: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--lw-motion-duration-slow) var(--lw-motion-ease) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  z-index: var(--lw-z-tooltip);
+  min-width: 140px;
+  padding: var(--lw-space-2) var(--lw-space-3);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-sm);
+  background: var(--lw-color-bg);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--lw-space-4);
+  margin-bottom: var(--lw-space-3);
+}
+
+.legendRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--lw-space-2);
+}

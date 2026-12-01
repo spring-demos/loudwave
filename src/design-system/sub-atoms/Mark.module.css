@@ -1,0 +1,13 @@
+.tile {
+  width: var(--lw-size-logo);
+  height: var(--lw-size-logo);
+  border-radius: var(--lw-radius-sm);
+  background: var(--lw-color-surface);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.tile svg {
+  display: block;
+}

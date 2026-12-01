@@ -1,0 +1,10 @@
+.root {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--lw-radius-full);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  color: var(--lw-color-text);
+  font-weight: var(--lw-font-weight-medium);
+  flex: none;
+}

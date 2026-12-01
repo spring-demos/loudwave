@@ -1,0 +1,24 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--lw-radius-full);
+  border: var(--lw-border);
+  font-size: var(--lw-text-caption-size);
+  line-height: var(--lw-text-caption-line);
+  font-weight: var(--lw-font-weight-medium);
+  color: var(--lw-color-text-secondary);
+  background: transparent;
+}
+
+.positive {
+  color: var(--lw-color-delta-positive);
+  border-color: color-mix(in srgb, var(--lw-color-delta-positive) 45%, var(--lw-color-border));
+}
+
+.solid {
+  background: var(--lw-color-text);
+  color: var(--lw-color-bg);
+  border-color: var(--lw-color-text);
+}

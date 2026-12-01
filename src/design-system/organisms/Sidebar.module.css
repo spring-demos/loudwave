@@ -1,0 +1,114 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border-right: var(--lw-border);
+  background: var(--lw-color-bg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-3);
+  padding: var(--lw-space-4) var(--lw-space-4) var(--lw-space-3);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search {
+  position: relative;
+  padding: 0 var(--lw-space-4) var(--lw-space-4);
+}
+
+.results {
+  position: absolute;
+  left: var(--lw-space-4);
+  right: var(--lw-space-4);
+  top: calc(100% - 8px);
+  z-index: var(--lw-z-popover);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-md);
+  padding: var(--lw-space-1);
+}
+
+.result {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border-radius: var(--lw-radius-sm);
+  padding: var(--lw-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result:hover,
+.result[data-active="true"] {
+  background: color-mix(in srgb, var(--lw-color-text) 6%, transparent);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--lw-space-2);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chevron {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--lw-radius-sm);
+  background: transparent;
+  color: var(--lw-color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chevron:hover {
+  background: color-mix(in srgb, var(--lw-color-text) 6%, transparent);
+  color: var(--lw-color-text);
+}
+
+.groupLink {
+  flex: 1;
+  min-width: 0;
+}
+
+.groupButton {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    position: fixed;
+    z-index: var(--lw-z-sidebar);
+    width: var(--lw-size-sidebar);
+    transform: translateX(-105%);
+    transition: transform var(--lw-motion-duration) var(--lw-motion-ease);
+  }
+
+  .open {
+    transform: none;
+  }
+}

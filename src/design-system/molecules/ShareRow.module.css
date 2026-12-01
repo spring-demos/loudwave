@@ -1,0 +1,17 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--lw-space-1) var(--lw-space-3);
+  align-items: center;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-2);
+  min-width: 0;
+}
+
+.bar {
+  grid-column: 1 / -1;
+}

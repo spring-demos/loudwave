@@ -1,0 +1,31 @@
+.wrap {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  z-index: var(--lw-z-popover);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-lg);
+  padding: var(--lw-space-2);
+  animation: rise var(--lw-motion-duration) var(--lw-motion-ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.divider {
+  margin: var(--lw-space-1) var(--lw-space-3);
+}

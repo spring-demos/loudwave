@@ -1,0 +1,24 @@
+.root {
+  display: inline-flex;
+  padding: 2px;
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-sm);
+  background: transparent;
+}
+
+.option {
+  height: 24px;
+  min-width: 36px;
+  padding: 0 var(--lw-space-2);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lw-color-text-secondary);
+  font-size: var(--lw-text-caption-size);
+  font-weight: var(--lw-font-weight-medium);
+}
+
+.option[aria-checked="true"] {
+  background: var(--lw-color-text);
+  color: var(--lw-color-bg);
+}

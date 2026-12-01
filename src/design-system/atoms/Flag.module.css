@@ -1,0 +1,67 @@
+.flag {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: inline-flex;
+  flex: none;
+  border: var(--lw-border-width) solid color-mix(in srgb, var(--lw-color-text) 16%, transparent);
+}
+
+.stripe {
+  flex: 1;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.cross {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--lw-color-flag-blue);
+}
+
+.barH,
+.barV {
+  position: absolute;
+  background: var(--lw-color-flag-white);
+}
+
+.barH {
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 4px;
+}
+
+.barV {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 4px;
+}
+
+.barHRed,
+.barVRed {
+  position: absolute;
+  background: var(--lw-color-flag-red);
+}
+
+.barHRed {
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 2px;
+}
+
+.barVRed {
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+}

@@ -1,0 +1,16 @@
+.root {
+  display: block;
+  background: color-mix(in srgb, var(--lw-color-text) 8%, var(--lw-color-surface));
+  border-radius: var(--lw-radius-sm);
+  animation: pulse 1.2s var(--lw-motion-ease) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

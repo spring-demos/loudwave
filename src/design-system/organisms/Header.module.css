@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lw-space-4);
+  position: sticky;
+  top: 0;
+  z-index: var(--lw-z-sticky);
+  background: var(--lw-color-bg);
+  padding-bottom: var(--lw-space-2);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-2);
+  flex: none;
+}

@@ -1,0 +1,7 @@
+.root {
+  border-radius: var(--lw-radius-sm);
+  object-fit: cover;
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  flex: none;
+}

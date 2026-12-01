@@ -1,0 +1,18 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { PlatformLogo, platformName, type PlatformId } from "./PlatformLogo.tsx";
+const meta = { title: "Atoms/PlatformLogo" } satisfies Meta;
+export default meta;
+type Story = StoryObj;
+const ids: PlatformId[] = ["spotify", "apple", "youtube", "amazon", "deezer", "tidal"];
+export const All: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: 10 }}>
+      {ids.map((id) => (
+        <span key={id} style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <PlatformLogo id={id} />
+          {platformName[id]}
+        </span>
+      ))}
+    </div>
+  ),
+};

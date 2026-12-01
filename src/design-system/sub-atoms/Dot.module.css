@@ -1,0 +1,19 @@
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--lw-radius-full);
+  background: var(--lw-color-text-secondary);
+  flex: none;
+}
+
+.positive {
+  background: var(--lw-color-delta-positive);
+}
+
+.negative {
+  background: var(--lw-color-delta-negative);
+}
+
+.solid {
+  background: var(--lw-color-text);
+}

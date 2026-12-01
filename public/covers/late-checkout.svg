@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#2a2118"/>
+  <path d="M180 80 H420 V520 H180 Z" fill="none" stroke="#e0a15a" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="460" cy="160" r="54" fill="#f4e2c4" opacity="0.9"/>
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="600" height="600" filter="url(#n)" opacity="0.18"/>
+</svg>

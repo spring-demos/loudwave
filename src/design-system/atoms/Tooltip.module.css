@@ -1,0 +1,28 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: var(--lw-radius-sm);
+  border: var(--lw-border);
+  background: var(--lw-color-surface);
+  color: var(--lw-color-text);
+  font-size: var(--lw-text-caption-size);
+  line-height: var(--lw-text-caption-line);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--lw-z-tooltip);
+  transition: opacity var(--lw-motion-duration-fast) var(--lw-motion-ease);
+}
+
+.wrap:hover .tip,
+.wrap:focus-within .tip {
+  opacity: 1;
+}

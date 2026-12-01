@@ -1,0 +1,21 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--lw-text-label-size);
+  line-height: var(--lw-text-label-line);
+  font-weight: var(--lw-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.up {
+  color: var(--lw-color-delta-positive);
+}
+
+.down {
+  color: var(--lw-color-delta-negative);
+}
+
+.flat {
+  color: var(--lw-color-text-secondary);
+}

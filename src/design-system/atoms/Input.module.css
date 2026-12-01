@@ -1,0 +1,29 @@
+.root {
+  width: 100%;
+  height: var(--lw-size-field);
+  padding: 0 var(--lw-space-3);
+  border-radius: var(--lw-radius-sm);
+  border: var(--lw-border);
+  background: transparent;
+  color: var(--lw-color-text);
+  font-size: var(--lw-text-body-size);
+  line-height: var(--lw-text-body-line);
+  font-weight: var(--lw-font-weight-regular);
+}
+
+.root::placeholder {
+  color: var(--lw-color-text-secondary);
+}
+
+.root:focus {
+  outline: none;
+  border-color: var(--lw-color-text);
+}
+
+.root:disabled {
+  opacity: 0.4;
+}
+
+.invalid {
+  border-color: var(--lw-color-delta-negative);
+}

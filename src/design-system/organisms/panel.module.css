@@ -1,0 +1,21 @@
+.panel {
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-md);
+  padding: var(--lw-space-4);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lw-space-3);
+  margin-bottom: var(--lw-space-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-3);
+}

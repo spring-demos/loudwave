@@ -1,0 +1,16 @@
+.root {
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-md);
+  background: var(--lw-color-surface);
+  padding: var(--lw-space-8) var(--lw-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lw-space-2);
+  max-width: 520px;
+}
+
+.icon {
+  color: var(--lw-color-text-secondary);
+  margin-bottom: var(--lw-space-2);
+}

@@ -1,0 +1,34 @@
+.root {
+  width: 28px;
+  height: 16px;
+  border-radius: var(--lw-radius-full);
+  border: var(--lw-border);
+  background: transparent;
+  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background var(--lw-motion-duration-fast) var(--lw-motion-ease);
+}
+
+.on {
+  background: var(--lw-color-text);
+  border-color: var(--lw-color-text);
+  justify-content: flex-end;
+}
+
+.root:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.knob {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--lw-radius-full);
+  background: var(--lw-color-text);
+}
+
+.on .knob {
+  background: var(--lw-color-bg);
+}
