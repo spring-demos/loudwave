@@ -50,14 +50,14 @@ export function AnalyticsTemplate({ range, onRangeChange, sections, onToggle, on
         }
       />
       <FeaturedBanner
-        cover="/covers/glass-hours.svg"
+        cover={featured.cover}
         eyebrow="Featured release"
         title={featured.title}
         artist={featured.artist}
-        description="A night record. Piano, room tone, and the long way home."
-        meta={`${featured.type} · Live since ${featured.released} · 8 platforms`}
+        description={featured.description}
+        meta={`${featured.type} · ${featured.status} · ${featured.released}`}
         action="Open release"
-        to="/library/tracks/glass-hours"
+        to={`/library/tracks/${featured.id}`}
       />
       {sections.totalStreams ? (
         <ChartCard

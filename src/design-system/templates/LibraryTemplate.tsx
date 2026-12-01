@@ -48,7 +48,7 @@ export function LibraryTemplate({ initialTab = "releases" }: { initialTab?: "rel
         releaseRows.map((release) => (
           <ListRow
             key={release.id}
-            to={release.id === "glass-hours" ? "/library/tracks/glass-hours" : `/library/tracks/${tracks.find((track) => track.releaseId === release.id)?.id ?? "glass-hours"}`}
+            to={`/library/tracks/${tracks.find((track) => track.releaseId === release.id)?.id ?? release.id}`}
             leading={<Cover src={release.cover} alt="" size={40} />}
             title={release.title}
             meta={`${release.artist} · ${release.type} · ${release.status}`}

@@ -3,6 +3,7 @@ import { formatCount, sum } from "../../data/format.ts";
 import {
   countries,
   playlists,
+  TOTAL_STREAMS,
   rangeDelta,
   seriesFor,
   type RangeId,
@@ -23,7 +24,7 @@ type Props = {
 };
 
 export function TrackDetailTemplate({ track, range, onRangeChange }: Props) {
-  const factor = track.streams / 18_432_910;
+  const factor = TOTAL_STREAMS === 0 ? 0 : track.streams / TOTAL_STREAMS;
   const points = seriesFor(range, factor);
   const placements = playlists.filter((row) => row.trackId === track.id);
   return (

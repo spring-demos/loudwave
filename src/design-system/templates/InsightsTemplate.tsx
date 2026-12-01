@@ -6,7 +6,6 @@ import {
   seriesFor,
   type RangeId,
 } from "../../data/model.ts";
-import type { CountryCode } from "../atoms/index.ts";
 import { Metric, ShareRow } from "../molecules/index.ts";
 import { ChartCard, CountriesCard, Header, ListeningCard } from "../organisms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
@@ -54,8 +53,8 @@ export function InsightsTemplate({ range, onRangeChange }: Props) {
       <div className={styles.split}>
         <CountriesCard
           title="Listener cities"
-          rows={cities.map((city, index) => ({
-            code: (["US", "GB", "DE", "BR", "CA", "MX", "AU", "JP"] as CountryCode[])[index],
+          rows={cities.map((city) => ({
+            code: city.code,
             name: city.name,
             share: city.share,
           }))}
@@ -63,9 +62,9 @@ export function InsightsTemplate({ range, onRangeChange }: Props) {
         <section className={panel.panel}>
           <Text variant="heading">What changed</Text>
           <Text variant="body" tone="secondary">
-            Completion is highest on Tidal and Apple Music. Save rate dipped after Glass Hours
-            deluxe shipped on Nov 18, mostly in the United States. Brooklyn and London account
-            for the largest city gains this month.
+            Completion is highest on Paper Planes and Midnight Dreams. Spotify for Artists added
+            Midnight Dreams (feat. Sarah Lane) to Fresh Finds: Pop. Los Angeles and London account
+            for the largest city streams.
           </Text>
           <div className={panel.stack}>
             {cities.slice(0, 4).map((city) => (

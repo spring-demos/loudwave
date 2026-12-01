@@ -69,7 +69,7 @@ export const Inbox: Story = {
 
 export const Track: Story = {
   render: () => (
-    <Screen initial="/library/tracks/glass-hours">
+    <Screen initial="/library/tracks/midnight-dreams">
       <Route path="library/tracks/:trackId" element={<TrackDetailPage />} />
     </Screen>
   ),

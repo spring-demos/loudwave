@@ -44,7 +44,7 @@ export const ShellHeader: Story = {
 
 export const Banner: Story = {
   render: () => (
-    <FeaturedBanner cover="/covers/glass-hours.svg" eyebrow="Featured release" title="Glass Hours" artist="Mara Venn" description="A night record. Piano, room tone, and the long way home." meta="Album · Live since Oct 12, 2026" action="Open release" to="/library/tracks/glass-hours" />
+    <FeaturedBanner cover={releases[0].cover} eyebrow="Featured release" title={releases[0].title} artist={releases[0].artist} description={releases[0].description} meta={`${releases[0].type} · ${releases[0].status} · ${releases[0].released}`} action="Open release" to={`/library/tracks/${releases[0].id}`} />
   ),
 };
 
@@ -82,7 +82,7 @@ export const Cards: Story = {
 export const Placements: Story = { render: () => <PlaylistPlacements rows={playlists.slice(0, 4)} /> };
 export const Distribution: Story = { render: () => <ReleaseBoard releases={releases.slice(0, 2)} /> };
 export const Messages: Story = {
-  render: () => <InboxList messages={inbox.slice(0, 4)} isUnread={(id) => id === "nmf-add"} onOpen={() => undefined} />,
+  render: () => <InboxList messages={inbox.slice(0, 4)} isUnread={(id) => id === "m1"} onOpen={() => undefined} />,
 };
 export const Dialog: Story = {
   render: () => <Modal open title="New release" onClose={() => undefined}>A draft needs a title and an artist.</Modal>,

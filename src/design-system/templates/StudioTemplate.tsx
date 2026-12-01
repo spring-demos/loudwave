@@ -55,7 +55,7 @@ export function StudioTemplate({ drafts, onCreate, onRemove }: Props) {
           variant="secondary"
           onClick={() => {
             setTitle("Untitled master");
-            setArtist("Mara Venn");
+            setArtist("Alexandra");
             setOpen(true);
           }}
         >

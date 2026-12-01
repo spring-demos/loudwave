@@ -75,7 +75,7 @@ export const TabSet: Story = {
 
 export const Rows: Story = {
   render: () => (
-    <ListRow title="Glass Hours" meta="Mara Venn · Album" trailing="4.8M" unread />
+    <ListRow title="Midnight Dreams" meta="Sarah Lane · Single" trailing="145,119" unread />
   ),
 };
 
@@ -101,7 +101,7 @@ export const Empty: Story = {
 export const Field: Story = {
   render: () => (
     <FormField label="Title" htmlFor="story-title" hint="Shown on every store.">
-      <Input id="story-title" aria-label="Title" defaultValue="Glass Hours" />
+      <Input id="story-title" aria-label="Title" defaultValue="Midnight Dreams" />
     </FormField>
   ),
 };
