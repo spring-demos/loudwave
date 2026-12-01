@@ -37,6 +37,12 @@
   gap: var(--lw-space-3);
 }
 
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .rows {
   display: flex;
   flex-direction: column;
