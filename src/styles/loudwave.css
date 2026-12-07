@@ -142,6 +142,21 @@ img{display:block}
 .banner:hover .photo{transform:scale(1.02)}
 .banner .copy{position:absolute;left:32px;top:37px;width:475px;display:flex;flex-direction:column;gap:24px}
 .banner .copy .t{display:flex;flex-direction:column;gap:8px}
+/* Wide banner: art on the left, copy on the right */
+.banner.wide{display:grid;grid-template-columns:260px 1fr;align-items:center;height:auto}
+.banner.wide .ph{position:relative;height:150px;overflow:hidden}
+.banner.wide .lines{left:0;top:0;width:auto;height:100%}
+.banner.wide .photo{left:16px;top:-60px;width:260px;height:260px}
+.banner.wide .copy{position:static;width:auto;padding:var(--space-20) var(--space-24);gap:var(--space-12)}
+.banner.wide .copy .t{gap:var(--space-4)}
+.row.stats3{gap:var(--space-12)}
+/* Followers rows carry a share bar */
+.lrow .l.grow{flex:1}
+.lrow .ftxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.lrow .ftop{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
+.lrow .ftop .fpct{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.lrow .fbar{height:4px;border-radius:var(--radius-full);background:var(--border-default);margin-top:var(--space-4);overflow:hidden}
+.lrow .fbar i{display:block;height:100%;background:var(--bg-accent)}
 .card{background:var(--bg-screen);border:1px solid var(--border-default);border-radius:16px;position:relative}
 .stat{flex:1;height:148px;border-radius:24px;padding:20px;display:flex;flex-direction:column;transition:box-shadow var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
 
@@ -175,15 +190,23 @@ img{display:block}
 .flag{width:38px;height:38px;border-radius:7.6px;background:var(--bg-grey);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
 .flag img,.flag svg{width:38px;height:auto;display:block;border-radius:5px}
 .flag.h36{height:36px}
-.countries{padding:20px}
-.countries .body{display:flex;gap:20px;position:relative;min-height:427px;margin-top:24px}
-.countries .list{width:372px;display:flex;flex-direction:column;gap:12px}
-.crow{display:flex;align-items:center;gap:12px;border-radius:10px;padding:0;transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);cursor:default}
-.crow:hover,.crow.hl{background:var(--bg-grey);box-shadow:0 0 0 6px var(--bg-grey)}
-.map{position:absolute;left:316px;top:0;width:734px;height:427px}
-.map>img.mapimg{width:100%;height:100%;object-fit:fill;object-position:bottom;pointer-events:none}
-.mdot{position:absolute;width:16px;height:16px;border-radius:50%;background:transparent;cursor:pointer}
-.mdot::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--icon-primary);transition:transform var(--dur) var(--ease-out)}
+/* Countries: map-led card, map on the left, ranked list on the right */
+.countries{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-24);padding:var(--space-24);border-radius:var(--radius-24)}
+.countries .cmap{min-width:0}
+.countries .chd{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.countries .list{display:flex;flex-direction:column;border-left:var(--lw-border-width,1px) solid var(--border-default);padding-left:var(--space-24)}
+.crow{display:flex;align-items:center;gap:var(--space-12);border-radius:var(--radius-12);padding:var(--space-12) var(--space-8);margin:0 calc(var(--space-8) * -1);border-bottom:var(--lw-border-width,1px) solid var(--border-default);transition:background var(--dur-fast) var(--ease-out);cursor:default}
+.crow:last-child{border-bottom:0}
+.crow:hover,.crow.hl{background:var(--bg-grey)}
+.crow .rank{width:16px;flex:none;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.crow .txt{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.countries .flag{width:36px;height:36px}
+.countries .flag.h36{height:30px}
+.countries .flag svg{width:36px;height:36px}
+.map{position:relative;aspect-ratio:734/427;width:100%;margin-top:var(--space-12)}
+.map>img.mapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.mdot{position:absolute;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:transparent;cursor:pointer}
+.mdot::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--icon-primary);transition:transform var(--dur) var(--ease-out)}
 .mdot:hover::before{transform:scale(1.25)}
 
 .mtip{position:absolute;background:#fff;border-radius:12px;padding:8px;filter:drop-shadow(0 9px 20px rgba(0,0,0,.32));pointer-events:none;opacity:0;transform:translateY(4px) scale(.97);transform-origin:bottom center;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);z-index:4;white-space:nowrap}
@@ -457,12 +480,12 @@ img{display:block}
 .rows>.lrow{min-height:52px}
 
 /* ===================== Theme ===================== */
-:root{--error-text:#d93b2b;--side-bg:var(--bg-grey);--side-active:var(--bg-screen);--side-hover:rgba(255,255,255,.6);--hover-tint:rgba(11,13,18,.05);
+:root{--bg-accent:#809fff;--error-text:#d93b2b;--side-bg:var(--bg-grey);--side-active:var(--bg-screen);--side-hover:rgba(255,255,255,.6);--hover-tint:rgba(11,13,18,.05);
   --tip-bg:#fff;--toast-bg:var(--text-primary);--toast-fg:#fff;--btn-primary-hover:#262a33;--btn-primary-fg:var(--text-white);
   --chart-line:#0b0d12;--chart-grid:#dfe2ed;--media-bg:#f4f4f5;--player-bg:rgba(255,255,255,.78);--player-track:rgba(11,13,18,.12);--figcap:#9f9fa9;--follow-bg:#101828;--follow-fg:#fff;--outlined:#000}
 /* Dark values: Figma kCTTenb94dUbC11cavg1wX, frame 1:6131 variables (Background screen #0b0d12, Grey #212224, Border #30343b,
    Text primary #fff, Text secondary #c7cddb, Text CTA #809fff, Icon secondary #dfe2ed, Icon CTA #4773f5, Icon success #28bf45, Icon error #ff7666, hover rgba(255,255,255,.07)) */
-[data-theme=dark]{color-scheme:dark;
+[data-theme=dark]{color-scheme:dark;--bg-accent:#809fff;
   --text-primary:#fff;--text-secondary:#c7cddb;--text-cta:#809fff;--text-success:#28bf45;--text-black:#0b0d12;
   --icon-primary:#fff;--icon-secondary:#dfe2ed;--icon-success:#28bf45;
   --bg-screen:#0b0d12;--bg-grey:#212224;--bg-success:rgba(40,191,69,.12);--bg-badge:rgba(255,255,255,.07);--bg-placeholder:#212224;

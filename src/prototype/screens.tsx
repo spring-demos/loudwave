@@ -90,6 +90,11 @@ export function AnalyticsScreen() {
     ["countries", "Top streaming countries"],
   ];
   const dot = DOTS[s.mapDot];
+  // Map dots are placed as a share of the map's 734 x 427 artwork, centred on the 16px dot the data was drawn for
+  const dotPos = (d: { x: number; y: number }) => ({
+    left: `${(((d.x + 8) / 734) * 100).toFixed(2)}%`,
+    top: `${(((d.y + 8) / 427) * 100).toFixed(2)}%`,
+  });
   return (
     <>
       <TitleRow
@@ -133,24 +138,53 @@ export function AnalyticsScreen() {
       />
       <div className="stack" id="dash">
         <div className="stack-20">
-          <div className="banner">
-            <img className="lines" src="/icons/banner-lines.svg" alt="" />
-            <img className="photo" src={IMG.banner} alt="" />
-            <div className="copy">
-              <div className="t">
-                <p className="h5">Midnight Dreams leads this month</p>
-                <p className="b4 c2">
-                  145,119 streams across 9 platforms, with new listeners in 42 countries since the Fresh Finds placement.
-                </p>
+          <div className={`card countries${off("countries")}`} data-w="countries">
+            <div className="cmap">
+              <div className="chd">
+                <p className="h6">Top streaming countries</p>
+                <Dropdown id="cperiod" current={s.period} options={PERIODS} onPick={(v) => s.patch({ period: v })} />
               </div>
-              <div>
-                <button className="ghost" onClick={() => go("/track/midnight-dreams")}>
-                  View track <Ic name="arrow" size={16} className="go-ic" />
-                </button>
+              <div className="map" id="map">
+                <img className="mapimg" src={IMG.map} alt="World map of streams" />
+                {DOTS.map((d, i) => (
+                  <button
+                    key={d.name}
+                    className={`mdot ${s.mapDot === i ? "on" : ""}`}
+                    style={{ ...dotPos(d), ["--i" as string]: i }}
+                    aria-label={d.name}
+                    onMouseEnter={() => s.patch({ mapDot: i })}
+                    onClick={() => s.patch({ mapDot: i })}
+                  />
+                ))}
+                <div className="mtip show" id="mtip" style={{ ...dotPos(dot), translate: "-50% calc(-100% - 12px)" }}>
+                  <div className="in">
+                    <p className="s3">{dot.name}</p>
+                    <p className="b4 c2">{fmt(dot.streams * m)} streams</p>
+                  </div>
+                </div>
               </div>
             </div>
+            <div className="list">
+              {COUNTRIES.map((c, i) => (
+                <div
+                  key={c.name}
+                  className="crow"
+                  onClick={() => {
+                    if ("dot" in c && c.dot != null) s.patch({ mapDot: c.dot });
+                    else s.showToast(`${c.name}: ${fmt(c.streams * m)} streams this ${s.period.toLowerCase()}`);
+                  }}
+                >
+                  <span className="rank s6">{i + 1}</span>
+                  <Flag code={c.flag} />
+                  <div className="txt">
+                    <p className="s4">{c.name}</p>
+                    <p className="b4 c2">{fmt(c.streams * m)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className={`row${rowOff(["streams", "completion", "save"])}`}>
+          <div className={`row stats3${rowOff(["streams", "completion", "save"])}`}>
             <div className={`card stat${off("streams")}`} data-w="streams">
               <div className="hd">
                 <p className="h6 c2" style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -213,15 +247,18 @@ export function AnalyticsScreen() {
                   const dim = s.follPlat !== "All platforms" && s.follPlat !== f.name;
                   return (
                     <div key={f.name} className="lrow" style={{ opacity: dim ? 0.35 : 1, transition: "opacity var(--dur) var(--ease-out)" }}>
-                      <div className="l">
+                      <div className="l grow">
                         <PlatThumb kind={f.kind} />
-                        <div className="txt">
-                          <p>{f.name}</p>
-                          <p>{f.sub}</p>
+                        <div className="ftxt">
+                          <div className="ftop s4">
+                            <p>{f.name}</p>
+                            <p className="fpct">{f.pct}</p>
+                          </div>
+                          <p className="b4 c2">{f.sub}</p>
+                          <div className="fbar">
+                            <i style={{ width: f.pct }} />
+                          </div>
                         </div>
-                      </div>
-                      <div className="r">
-                        <p>{f.pct}</p>
                       </div>
                     </div>
                   );
@@ -229,51 +266,22 @@ export function AnalyticsScreen() {
               </div>
             </div>
           </div>
-        </div>
-        <div className={`card countries${off("countries")}`} data-w="countries">
-          <p className="h6 c2" style={{ width: 201 }}>
-            Top streaming countries
-          </p>
-          <div className="body">
-            <div className="list">
-              {COUNTRIES.map((c) => {
-                const big = c.flag === "us" || c.flag === "uk";
-                return (
-                  <div
-                    key={c.name}
-                    className="crow"
-                    style={{ height: big ? 46 : 52 }}
-                    onClick={() => {
-                      if ("dot" in c && c.dot != null) s.patch({ mapDot: c.dot });
-                      else s.showToast(`${c.name}: ${fmt(c.streams)} streams this month`);
-                    }}
-                  >
-                    {big ? <Flag code={c.flag} /> : <div className="thumb"><Flag code={c.flag} /></div>}
-                    <div className="txt" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                      <p className="s4">{c.name}</p>
-                      <p className="b4 c2">{fmt(c.streams)}</p>
-                    </div>
-                  </div>
-                );
-              })}
+          <div className="banner wide">
+            <div className="ph">
+              <img className="lines" src="/icons/banner-lines.svg" alt="" />
+              <img className="photo" src={IMG.banner} alt="" />
             </div>
-            <div className="map" id="map">
-              <img className="mapimg" src={IMG.map} alt="World map of streams" />
-              {DOTS.map((d, i) => (
-                <button
-                  key={d.name}
-                  className={`mdot ${s.mapDot === i ? "on" : ""}`}
-                  style={{ left: d.x, top: d.y, ["--i" as string]: i }}
-                  aria-label={d.name}
-                  onMouseEnter={() => s.patch({ mapDot: i })}
-                  onClick={() => s.patch({ mapDot: i })}
-                />
-              ))}
-              <div className="mtip show" id="mtip" style={{ left: dot.x + 8, top: dot.y - 11, translate: "-50% -100%" }}>
-                <div className="in">
-                  <p className="s3">{dot.name}</p>
-                  <p className="b4 c2">{fmt(dot.streams)} streams</p>
-                </div>
+            <div className="copy">
+              <div className="t">
+                <p className="h6">Midnight Dreams leads this month</p>
+                <p className="b4 c2">
+                  145,119 streams across 9 platforms, with new listeners in 42 countries since the Fresh Finds placement.
+                </p>
+              </div>
+              <div>
+                <button className="ghost" onClick={() => go("/track/midnight-dreams")}>
+                  View track <Ic name="arrow" size={16} className="go-ic" />
+                </button>
               </div>
             </div>
           </div>
