@@ -162,7 +162,7 @@ export function ChartCard({ title, value, delta, hint, points, range, onRangeCha
             cx={geometry.xAt(geometry.peak)}
             cy={geometry.yAt(points[geometry.peak].value)}
             r="3.5"
-            fill="#ffffff"
+            className={styles.peakDot}
           />
           <text
             className={styles.peak}

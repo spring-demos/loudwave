@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:"Inter",system-ui,sans-serif;color:var(--text-primary);background:var(--bg-screen);letter-spacing:var(--ls);line-height:var(--lh);-webkit-font-smoothing:antialiased;min-width:1200px}
+body{font-family:var(--lw-font-family);color:var(--text-primary);background:var(--bg-screen);letter-spacing:var(--ls);line-height:var(--lh);-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;outline:0}
 button{cursor:pointer;text-align:left}
 img{display:block}

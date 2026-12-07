@@ -1,4 +1,4 @@
-/** Dark theme values from the prototype stylesheet (`[data-theme=dark]`). */
+/** Dark theme values (the default) from the prototype stylesheet (`[data-theme=dark]`). */
 export const primitiveColor = {
   bg: "#0b0d12",
   surface: "#212224",
@@ -46,6 +46,19 @@ export const semanticColor = {
     yellow: primitiveColor.flagYellow,
     navy: primitiveColor.flagNavy,
   },
+} as const;
+
+/** Light theme values for the same roles, applied with `data-theme="light"` (see styles/tokens.css). */
+export const lightSemanticColor = {
+  bg: "#ffffff",
+  surface: "#f5f5f7",
+  border: "#dfe2ed",
+  text: "#0b0d12",
+  textSecondary: "#565e6b",
+  textCta: "#2f61f5",
+  iconSecondary: "#565e6b",
+  deltaPositive: "#0f8c27",
+  deltaNegative: "#d93b2b",
 } as const;
 
 export const colorVars = {

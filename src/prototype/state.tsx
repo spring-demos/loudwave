@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useToast } from "../design-system/molecules/index.ts";
 import {
   MESSAGES,
   RELEASES,
@@ -48,7 +49,6 @@ export type ProtoState = {
   playing: boolean;
   playPos: number;
   tools: Record<string, boolean>;
-  toast: string | null;
   modal: null | "upload" | "release";
   query: string;
 };
@@ -75,6 +75,7 @@ function load(): Partial<ProtoState> {
 
 export function ProtoProvider({ children, routeName }: { children: ReactNode; routeName: string }) {
   const saved = useMemo(() => load(), []);
+  const { push: pushToast, dismiss: dismissToast } = useToast();
   const [s, setS] = useState<ProtoState>(() => ({
     hidden: (saved.hidden || []).filter((k) => k !== "banner"),
     tracks: saved.tracks?.length ? saved.tracks : TRACKS.map((t) => ({ ...t })),
@@ -90,7 +91,7 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
     trackPlat: "All platforms",
     follPlat: "All platforms",
     insPlat: "All platforms",
-    range: "30 days",
+    range: "28d",
     open: { [groupOf(routeName)]: true },
     pop: null,
     studioTab: "All",
@@ -105,7 +106,6 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
     playing: false,
     playPos: 0.32,
     tools: {},
-    toast: null,
     modal: null,
     query: "",
   }));
@@ -156,14 +156,14 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
         })),
       resetWidgets: () => setS((cur) => ({ ...cur, hidden: [], pop: null })),
       showToast: (msg) => {
-        setS((cur) => ({ ...cur, toast: msg }));
-        window.setTimeout(() => setS((cur) => (cur.toast === msg ? { ...cur, toast: null } : cur)), 2400);
+        const id = pushToast(msg);
+        window.setTimeout(() => dismissToast(id), 2400);
       },
       bumpLive: () =>
         setS((cur) => ({ ...cur, liveExtra: cur.liveExtra + 3 + Math.floor(Math.random() * 15) })),
       isUnread: (m) => s.markedUnread.includes(m.id) || (m.unread && !s.readMsgs.includes(m.id)),
     };
-  }, [s]);
+  }, [s, pushToast, dismissToast]);
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

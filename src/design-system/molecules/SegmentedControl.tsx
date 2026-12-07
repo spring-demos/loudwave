@@ -18,13 +18,25 @@ export function SegmentedControl({ label, value, options, onChange }: Props) {
 
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
-    const current = rootEl?.querySelector<HTMLElement>("[aria-checked='true']");
-    if (!rootEl || !current) return;
-    const outer = rootEl.getBoundingClientRect();
-    const inner = current.getBoundingClientRect();
-    const left = inner.left - outer.left;
-    const right = outer.right - inner.right;
-    setBox((prev) => ({ left, right, dir: left >= prev.left ? "right" : "left" }));
+    if (!rootEl) return;
+    const measure = () => {
+      const current = rootEl.querySelector<HTMLElement>("[aria-checked='true']");
+      if (!current) return;
+      const outer = rootEl.getBoundingClientRect();
+      const inner = current.getBoundingClientRect();
+      const left = inner.left - outer.left;
+      const right = outer.right - inner.right;
+      setBox((prev) =>
+        prev.left === left && prev.right === right ? prev : { left, right, dir: left >= prev.left ? "right" : "left" },
+      );
+    };
+    measure();
+    // Re-measure when the control or its options change size (window resize, late font load), so the thumb stays on the selected option.
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(rootEl);
+    rootEl.querySelectorAll("button").forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
   }, [value, options]);
 
   return (

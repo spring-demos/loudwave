@@ -12,9 +12,11 @@ type Props = {
   nested?: boolean;
   end?: boolean;
   quiet?: boolean;
+  /** Forces the current-page look, e.g. for a group heading while one of its pages is open. Left out, the route decides. */
+  active?: boolean;
 };
 
-export function NavItem({ to, label, icon, badge, nested, end, quiet }: Props) {
+export function NavItem({ to, label, icon, badge, nested, end, quiet, active }: Props) {
   return (
     <NavLink
       to={to}
@@ -23,7 +25,7 @@ export function NavItem({ to, label, icon, badge, nested, end, quiet }: Props) {
         cn(
           styles.item,
           nested && styles.nested,
-          isActive && (quiet ? styles.quiet : styles.active),
+          (active ?? isActive) && (quiet ? styles.quiet : styles.active),
         )
       }
     >
