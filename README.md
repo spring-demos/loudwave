@@ -137,16 +137,16 @@ Nothing in this repo imports `@hugeicons-pro` or a Pro-only style (solid, duoton
 | Play / pause | `PlayIcon` / `PauseIcon` | `@hugeicons/core-free-icons` |
 | "Other" followers note | `MusicNote01Icon` | `@hugeicons/core-free-icons` |
 
-The design-system `Icon` sub-atom also renders `@hugeicons/react` at stroke 1.5. Stories and unused screen templates import only names that exist in the free package: `Search01Icon`, `Analytics01Icon`, `Cancel01Icon`, `Menu01Icon`, `Upload01Icon`, `ArrowLeft01Icon`, `ArrowUp01Icon`, `ArrowDown01Icon`, `CommandIcon`. `PlatformLogo` also imports `SpotifyIcon`, `AppleIcon`, `YoutubeIcon`, and `AmazonIcon` from that same free package. Those four are brand drawings shipped inside the MIT set. The live product does not use them.
+The design-system `Icon` sub-atom also renders `@hugeicons/react` at stroke 1.5. Stories and unused screen templates import only names that exist in the free package: `Search01Icon`, `Analytics01Icon`, `Cancel01Icon`, `Menu01Icon`, `Upload01Icon`, `ArrowLeft01Icon`, `ArrowUp01Icon`, `ArrowDown01Icon`, `CommandIcon`. `PlatformLogo` also imports `SpotifyIcon`, `AppleIcon`, `YoutubeIcon`, and `AmazonIcon` from that same free package. Those four are brand drawings shipped inside the MIT set. The live product does not use them: its tiles and avatars use `PlatformLogo tone="brand"`, which shows the trademark files below.
 
 ### Trademark brand marks (kept as-is, not Hugeicons)
 
 | Asset | Where |
 | --- | --- |
-| `public/icons/spotify-icon.svg` | Follower tile, inbox avatars |
+| `public/icons/spotify-icon.svg` | Follower and playlist tiles, inbox avatars |
 | `public/icons/spotify.svg` | Unused alternate Spotify mark, kept with the brand files |
-| `public/media/appleMusic.png` | Apple Music tile and inbox |
-| Inline YouTube Music mark in `src/prototype/ui.tsx` (`YTM`) | Follower and playlist tiles |
+| `public/media/appleMusic.png` | Apple Music tiles and inbox |
+| `public/icons/youtube-music.svg` | Follower and playlist tiles |
 
 ### Not icon-library art
 

@@ -1,0 +1,8 @@
+.brand {
+  display: block;
+}
+
+/* App-icon artwork (Apple Music) keeps the rounded square of the original mark. */
+.appIcon {
+  border-radius: 30%;
+}

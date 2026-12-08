@@ -1,4 +1,4 @@
-import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useCallback, useRef, useState } from "react";
 import { Button } from "../atoms/index.ts";
 import { Icon } from "../sub-atoms/index.ts";
@@ -28,6 +28,7 @@ export function PickMenu({ label, value, options, onPick }: Props) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${label}: ${value}`}
+        trailingIcon={ArrowDown01Icon}
         onClick={() => setOpen(!open)}
       >
         {value}

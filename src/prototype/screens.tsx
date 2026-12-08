@@ -215,7 +215,7 @@ export function AnalyticsScreen() {
                   {f.kind === "other" ? (
                     <Icon icon={MusicNote01Icon} size={24} />
                   ) : (
-                    <PlatformLogo id={f.kind} size={24} />
+                    <PlatformLogo id={f.kind} size={36} tone="brand" />
                   )}
                 </Tile>
               }
@@ -415,7 +415,7 @@ export function InsightsScreen() {
                 meta={pl.sub}
                 leading={
                   <Tile>
-                    <PlatformLogo id={pl.kind} size={24} />
+                    <PlatformLogo id={pl.kind} size={36} tone="brand" />
                   </Tile>
                 }
                 trailing={<Figure value={fmt(pl.streams * share)} unit="streams" />}

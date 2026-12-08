@@ -91,6 +91,10 @@
   transition-duration: var(--lw-dur-morph-icon);
 }
 
+.trailing {
+  display: flex;
+}
+
 .root[data-ready] .label[data-enter="false"],
 .root[data-ready] .icon[data-enter="false"] {
   opacity: 0;
