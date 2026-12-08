@@ -12,8 +12,13 @@ type Props = {
   meta: string;
   action: string;
   to: string;
-  /** `highlight` sets the banner on the light highlight colour with dark copy, in either theme. */
+  /**
+   * `highlight` sets the banner on the light highlight colour with dark copy, in either theme, and moves the
+   * cover to the end, bleeding off the edge.
+   */
   tone?: "default" | "highlight";
+  /** Decorative art drawn behind the cover in a `highlight` banner. */
+  backdrop?: string;
 };
 
 export function FeaturedBanner({
@@ -26,10 +31,18 @@ export function FeaturedBanner({
   action,
   to,
   tone = "default",
+  backdrop,
 }: Props) {
   return (
     <article className={cn(styles.banner, tone === "highlight" && styles.highlight)}>
-      <img className={styles.art} src={cover} alt="" />
+      {tone === "highlight" ? (
+        <div className={styles.stage}>
+          {backdrop ? <img className={styles.backdrop} src={backdrop} alt="" /> : null}
+          <img className={styles.art} src={cover} alt="" />
+        </div>
+      ) : (
+        <img className={styles.art} src={cover} alt="" />
+      )}
       <div className={styles.copy}>
         <Text variant="caption" tone="secondary">
           {eyebrow}

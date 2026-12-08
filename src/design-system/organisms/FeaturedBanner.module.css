@@ -38,6 +38,60 @@
   align-items: center;
 }
 
+/* Highlight art follows the Figma banner: the portrait sits flush with the end edge, over a fan of lines,
+   both anchored to the end so they hold their place as the banner widens. When the banner is too narrow
+   for copy beside the art, the art becomes a band above the copy. */
+.highlight {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 212px;
+  container-type: inline-size;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  top: -431px;
+  right: -877px;
+  width: 1421px;
+  height: 1053px;
+  max-width: none;
+}
+
+.stage .art {
+  position: absolute;
+  top: -56px;
+  right: -1px;
+  width: 406px;
+  height: 406px;
+  max-width: none;
+  min-height: 0;
+}
+
+.highlight .copy {
+  position: relative;
+  justify-content: center;
+  padding: var(--lw-space-8);
+  max-width: calc(100% - 560px);
+}
+
+@container (max-width: 860px) {
+  .stage {
+    position: relative;
+    height: 212px;
+  }
+
+  .highlight .copy {
+    max-width: none;
+  }
+}
+
 @media (max-width: 720px) {
   .banner {
     grid-template-columns: 1fr;

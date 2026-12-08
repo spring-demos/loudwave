@@ -258,6 +258,7 @@ export function AnalyticsScreen() {
       <FeaturedBanner
         tone="highlight"
         cover={IMG.banner}
+        backdrop={IMG.bannerLines}
         eyebrow=""
         title="Midnight Dreams leads this month"
         artist=""
