@@ -125,7 +125,7 @@
 
 /* Content area: cards sit on the page background, outlined, with the larger card radius (live-app look). */
 .main {
-  --lw-color-surface: var(--bg-screen);
+  --lw-color-surface: var(--lw-color-bg);
   --lw-radius-md: var(--lw-radius-lg);
   flex: 1;
   min-width: 0;
@@ -309,8 +309,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-12);
-  background: var(--bg-grey);
+  border-radius: var(--lw-radius-thumb);
+  background: var(--lw-color-fill);
   color: var(--lw-color-text);
 }
 
@@ -362,11 +362,11 @@
 
 /* ===== Analytics ===== */
 .bannerTheme {
-  --lw-color-surface: var(--bg-banner);
-  --lw-color-text: var(--text-black);
-  --lw-color-text-secondary: var(--text-black);
-  --lw-color-bg: var(--text-white);
-  --lw-radius-md: var(--radius-24);
+  --lw-color-surface: var(--lw-color-highlight);
+  --lw-color-text: var(--lw-color-highlight-text);
+  --lw-color-text-secondary: var(--lw-color-highlight-text);
+  --lw-color-bg: var(--lw-color-highlight-inverse);
+  --lw-radius-md: var(--lw-radius-xl);
 }
 
 .countries {
@@ -405,7 +405,7 @@
 }
 
 .mapTip {
-  fill: var(--bg-grey);
+  fill: var(--lw-color-fill);
   stroke: var(--lw-color-border);
 }
 
@@ -451,7 +451,7 @@
   aspect-ratio: 2 / 1;
   overflow: hidden;
   margin-bottom: var(--lw-space-3);
-  border-radius: var(--radius-12);
+  border-radius: var(--lw-radius-thumb);
 }
 
 .artFoot {
@@ -559,7 +559,7 @@
   justify-content: center;
   aspect-ratio: 5 / 2;
   overflow: hidden;
-  border-radius: var(--radius-24);
+  border-radius: var(--lw-radius-xl);
 }
 
 .player {
@@ -571,8 +571,8 @@
   align-items: center;
   gap: var(--lw-space-4);
   padding: var(--lw-space-3) var(--lw-space-4);
-  background: var(--player-bg);
-  backdrop-filter: blur(var(--overlay-blur));
+  background: var(--lw-color-overlay);
+  backdrop-filter: blur(var(--lw-blur-overlay));
   border-radius: var(--lw-radius-lg);
 }
 
