@@ -1,0 +1,159 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inline {
+  display: flex;
+  min-width: 0;
+}
+
+.gap0 {
+  gap: 0;
+}
+
+.gap1 {
+  gap: var(--lw-space-1);
+}
+
+.gap2 {
+  gap: var(--lw-space-2);
+}
+
+.gap3 {
+  gap: var(--lw-space-3);
+}
+
+.gap4 {
+  gap: var(--lw-space-4);
+}
+
+.gap5 {
+  gap: var(--lw-space-5);
+}
+
+.gap6 {
+  gap: var(--lw-space-6);
+}
+
+.gap8 {
+  gap: var(--lw-space-8);
+}
+
+.gap10 {
+  gap: var(--lw-space-10);
+}
+
+.gap12 {
+  gap: var(--lw-space-12);
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.align-end {
+  align-items: flex-end;
+}
+
+.align-stretch {
+  align-items: stretch;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+/* ===== Grid ===== */
+.grid {
+  display: grid;
+  gap: var(--lw-space-5);
+}
+
+.grid-stats,
+.grid-panels {
+  display: flex;
+}
+
+.grid-stats > *,
+.grid-panels > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.grid-halves {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-thirds,
+.grid-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-aside {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+}
+
+.grid-list-detail {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.grid-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lw-space-2);
+  width: 100%;
+}
+
+/* Keep in step with breakpoint.shellNarrow in tokens/breakpoints.ts. */
+@media (max-width: 1180px) {
+  .grid-panels {
+    flex-direction: column;
+  }
+
+  .grid-halves,
+  .grid-list-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Keep in step with breakpoint.shellCompact in tokens/breakpoints.ts. */
+@media (max-width: 960px) {
+  .grid-stats {
+    flex-direction: column;
+  }
+
+  .grid-thirds,
+  .grid-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Same width as the --lw-bp-md token. */
+@media (max-width: 768px) {
+  .grid-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

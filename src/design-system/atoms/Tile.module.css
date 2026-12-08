@@ -1,0 +1,11 @@
+.tile {
+  width: var(--lw-space-12);
+  height: var(--lw-space-12);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--lw-radius-thumb);
+  background: var(--lw-color-fill);
+  color: var(--lw-color-text);
+}

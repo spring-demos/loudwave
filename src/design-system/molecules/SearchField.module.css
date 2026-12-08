@@ -39,3 +39,8 @@
   display: inline-flex;
   color: var(--lw-color-text-secondary);
 }
+
+.narrow {
+  width: var(--lw-size-sidebar);
+  max-width: 100%;
+}

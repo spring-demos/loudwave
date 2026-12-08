@@ -13,6 +13,8 @@ export type Column<T> = {
   cell: (row: T) => ReactNode;
   sort?: (row: T) => string | number;
   align?: "start" | "end";
+  /** "fill" shares the spare width with other fill columns; "fit" sizes the column to its content. End-aligned columns fit by default. */
+  width?: "fill" | "fit";
 };
 
 type Status = "ready" | "loading" | "empty" | "error";
@@ -65,7 +67,8 @@ export function DataTable<T extends { id: string }>({ columns, rows, caption, st
     onRemoved(removingId);
   };
 
-  const columnsTemplate = ["var(--lw-space-10)", ...columns.map((column) => (column.align === "end" ? "max-content" : "minmax(8rem, 1fr)"))].join(" ");
+  const fits = (column: Column<T>) => (column.width ?? (column.align === "end" ? "fit" : "fill")) === "fit";
+  const columnsTemplate = ["var(--lw-space-10)", ...columns.map((column) => (fits(column) ? "max-content" : "minmax(8rem, 1fr)"))].join(" ");
 
   return (
     <section className={cn(panel.panel, density === "compact" && styles.compact)} aria-label={caption}>

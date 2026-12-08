@@ -18,3 +18,13 @@ export const All: Story = {
     </div>
   ),
 };
+
+export const Brand: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+      {ids.map((id) => (
+        <PlatformLogo key={id} id={id} size={36} tone="brand" />
+      ))}
+    </div>
+  ),
+};

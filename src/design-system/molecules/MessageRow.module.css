@@ -1,0 +1,103 @@
+.row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-2);
+  padding: var(--lw-space-4);
+  border: 0;
+  background: transparent;
+  isolation: isolate;
+  color: inherit;
+  text-align: left;
+}
+
+/* The divider is drawn apart from the row so it stays straight under the row's rounded fill, and the last
+   row has none, since the list's own border closes it. */
+.row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: var(--lw-border);
+}
+
+/* The hover and selected fill stops 4px short of the dividers above and below, so it never touches them. At
+   the list's own edges there is no divider, so the fill runs to the row and keeps the list's padding on all
+   sides. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: var(--lw-space-1) 0;
+  z-index: -1;
+  border-radius: var(--lw-radius-md);
+}
+
+.row:first-child::before {
+  top: 0;
+}
+
+.row:last-child::before {
+  bottom: 0;
+}
+
+.row:hover::before,
+.selected::before {
+  background: var(--lw-color-fill);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lw-space-2);
+}
+
+.from {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.from img {
+  border-radius: var(--lw-radius-sm);
+}
+
+.name {
+  font-size: var(--lw-text-caption-size);
+  line-height: var(--lw-text-caption-line);
+  font-weight: var(--lw-font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star {
+  color: var(--lw-color-status-warning);
+  font-size: var(--lw-text-caption-size);
+  line-height: 1;
+}
+
+.time {
+  flex: none;
+  font-size: 10px;
+  color: var(--lw-color-text-secondary);
+}
+
+.subject {
+  font-size: var(--lw-text-body-size);
+  line-height: var(--lw-text-body-line);
+  font-weight: var(--lw-font-weight-medium);
+}
+
+.preview {
+  font-size: var(--lw-text-caption-size);
+  line-height: var(--lw-text-caption-line);
+  color: var(--lw-color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,6 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-1);
+  min-width: 0;
+}

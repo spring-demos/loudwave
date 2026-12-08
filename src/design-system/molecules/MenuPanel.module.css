@@ -1,0 +1,21 @@
+.wrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--lw-space-2));
+  right: 0;
+  z-index: var(--lw-z-popover);
+  min-width: var(--lw-size-menu);
+  padding: var(--lw-space-2);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-lg);
+}
+
+/* Fixed to the window, so the list is not clipped by a scrolling or overflow-hidden parent such as a table. */
+.floating {
+  position: fixed;
+  margin-top: var(--lw-space-2);
+}

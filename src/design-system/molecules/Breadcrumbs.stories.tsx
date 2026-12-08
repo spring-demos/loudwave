@@ -15,3 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Play: Story = {
   render: (args) => <Breadcrumbs {...args} />,
 };
+
+export const WithHome: Story = {
+  args: { home: "/", items: [{ label: "Studio home", to: "/studio" }, { label: "Message center" }] },
+};

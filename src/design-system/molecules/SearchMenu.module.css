@@ -1,0 +1,21 @@
+.wrap {
+  position: relative;
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + var(--lw-space-1));
+  left: 0;
+  right: 0;
+  z-index: var(--lw-z-popover);
+  max-height: calc(var(--lw-space-16) * 6);
+  overflow-y: auto;
+  padding: var(--lw-space-1);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-md);
+}
+
+.empty {
+  padding: var(--lw-space-3);
+}

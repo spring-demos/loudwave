@@ -19,3 +19,7 @@ export { Drawer } from "./Drawer.tsx";
 export { Dropzone } from "./Dropzone.tsx";
 export { FormLayout } from "./FormLayout.tsx";
 export { MessageThread } from "./MessageThread.tsx";
+export { ArtCard } from "./ArtCard.tsx";
+export { MediaPlayer } from "./MediaPlayer.tsx";
+export { PageHeader } from "./PageHeader.tsx";
+export { WorldMap, type MapPoint } from "./WorldMap.tsx";

@@ -29,3 +29,4 @@ export { Tag } from "./Tag.tsx";
 export { Textarea } from "./Textarea.tsx";
 export { Toggle as Switch } from "./Toggle.tsx";
 export { FileInput } from "./FileInput.tsx";
+export { Tile } from "./Tile.tsx";

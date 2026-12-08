@@ -4,3 +4,11 @@
   line-height: 0;
   color: inherit;
 }
+
+.secondary {
+  color: var(--lw-color-text-secondary);
+}
+
+.positive {
+  color: var(--lw-color-delta-positive);
+}

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --lw-color-bg: #0b0d12;
   --lw-color-surface: #212224;
   --lw-color-border: #30343b;
@@ -15,6 +16,15 @@
   --lw-color-flag-green: #009c3b;
   --lw-color-flag-yellow: #ffdf00;
   --lw-color-flag-navy: #3c3b6e;
+  /* Grey fill that stays grey on any surface (tiles, icon wells), unlike --lw-color-surface. */
+  --lw-color-fill: #212224;
+  /* The highlight banner keeps its light art in both themes, so its copy stays dark. */
+  --lw-color-highlight: #c8efed;
+  --lw-color-highlight-text: #0b0d12;
+  --lw-color-highlight-inverse: #ffffff;
+  /* Translucent bar laid over media, such as the track player. */
+  --lw-color-overlay: rgba(11, 13, 18, 0.72);
+  --lw-color-focus: rgba(255, 255, 255, 0.6);
 
   --lw-font-family: "Inter", system-ui, sans-serif;
   --lw-font-weight-regular: 400;
@@ -38,6 +48,9 @@
   --lw-text-metric-tracking: -0.025em;
   --lw-text-name-size: 15px;
   --lw-text-name-line: 20px;
+  /* Base tracking and leading for text that does not set its own. */
+  --lw-text-tracking: -0.02em;
+  --lw-text-leading: 1.4;
 
   --lw-space-0: 0px;
   --lw-space-1: 4px;
@@ -55,6 +68,9 @@
   --lw-radius-sm: 8px;
   --lw-radius-md: 12px;
   --lw-radius-lg: 16px;
+  --lw-radius-xl: 24px;
+  /* Thumbnails and tiles keep 12px wherever they sit, also where cards use the larger radius. */
+  --lw-radius-thumb: 12px;
   --lw-radius-full: 999px;
 
   --lw-size-button: 32px;
@@ -65,6 +81,8 @@
   --lw-size-logo: 44px;
   --lw-size-sidebar: 280px;
   --lw-size-page: 1090px;
+  --lw-size-popover: 384px;
+  --lw-size-menu: 12rem;
 
   --lw-border-width: 1px;
   --lw-border: 1px solid var(--lw-color-border);
@@ -117,6 +135,7 @@
   --lw-dur-list-in: 280ms;
   --lw-blur: 10px;
   --lw-blur-short: 3px;
+  --lw-blur-overlay: 8px;
   --lw-rise: 8px;
   --lw-press-scale: 0.97;
   --lw-enter-scale: 0.98;
@@ -132,9 +151,28 @@
   --lw-bp-md: 768px;
   --lw-bp-lg: 1024px;
   --lw-bp-xl: 1280px;
-  --lw-focus-ring: 2px solid var(--lw-color-text);
+  --lw-focus-ring: 2px solid var(--lw-color-focus);
   --lw-focus-offset: 2px;
   --lw-shadow: none;
+}
+
+/* Light theme: the same color roles with the light palette (Figma light variables).
+   Dark stays the default above; set data-theme="light" on the root element to switch. */
+[data-theme="light"] {
+  color-scheme: light;
+  --lw-color-bg: #ffffff;
+  --lw-color-surface: #f5f5f7;
+  --lw-color-border: #dfe2ed;
+  --lw-color-text: #0b0d12;
+  --lw-color-text-secondary: #565e6b;
+  --lw-color-text-cta: #2f61f5;
+  --lw-color-icon-secondary: #565e6b;
+  --lw-color-delta-positive: #0f8c27;
+  --lw-color-delta-negative: #d93b2b;
+  --lw-color-fill: #f5f5f7;
+  --lw-color-overlay: rgba(255, 255, 255, 0.78);
+  --lw-color-focus: #4773f5;
+  --lw-focus-ring: 2px solid var(--lw-color-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

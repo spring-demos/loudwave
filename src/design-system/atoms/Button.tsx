@@ -14,6 +14,8 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   icon?: IconSvgElement;
+  /** Shown after the label at 20px, such as the arrow on a button that opens a menu. */
+  trailingIcon?: IconSvgElement;
   to?: string;
   loading?: boolean;
   iconOnly?: boolean;
@@ -24,6 +26,7 @@ export function Button({
   variant = "secondary",
   size = "regular",
   icon,
+  trailingIcon,
   to,
   loading = false,
   iconOnly = false,
@@ -66,6 +69,11 @@ export function Button({
         <span className={styles.label} data-enter={entered ? "true" : "false"}>
           {children}
           {loading ? <span className={styles.sheen} /> : null}
+        </span>
+      ) : null}
+      {trailingIcon ? (
+        <span className={cn(styles.icon, styles.trailing)} data-enter={entered ? "true" : "false"}>
+          <Icon icon={trailingIcon} size={20} />
         </span>
       ) : null}
     </>

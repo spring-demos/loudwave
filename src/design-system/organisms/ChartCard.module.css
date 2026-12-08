@@ -37,6 +37,10 @@
   font-family: var(--lw-font-family);
 }
 
+.peakDot {
+  fill: var(--lw-color-text);
+}
+
 .peak {
   fill: var(--lw-color-text);
   font-size: 12px;

@@ -1,0 +1,6 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--lw-space-1);
+}

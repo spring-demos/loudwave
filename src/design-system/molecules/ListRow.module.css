@@ -11,6 +11,11 @@
   color: inherit;
   text-align: left;
   text-decoration: none;
+  transition: opacity var(--lw-dur-color) var(--lw-ease);
+}
+
+.dimmed {
+  opacity: 0.4;
 }
 
 .row:hover {
