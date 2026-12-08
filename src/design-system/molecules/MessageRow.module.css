@@ -1,15 +1,26 @@
 .row {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--lw-space-2);
   padding: var(--lw-space-4);
   border: 0;
-  border-bottom: var(--lw-border);
   border-radius: var(--lw-radius-md);
   background: transparent;
   color: inherit;
   text-align: left;
+}
+
+/* The divider is drawn apart from the row so it stays straight under the row's rounded fill, and the last
+   row has none, since the list's own border closes it. */
+.row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: var(--lw-border);
 }
 
 .row:hover,
