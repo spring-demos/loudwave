@@ -1,6 +1,8 @@
 import styles from "./Avatar.module.css";
 
-export function Avatar({ name, size = 32 }: { name: string; size?: number }) {
+/** A person's photo when `src` is given, otherwise their initials. */
+export function Avatar({ name, size = 32, src }: { name: string; size?: number; src?: string }) {
+  if (src) return <img className={styles.photo} src={src} alt="" width={size} height={size} />;
   const initials = name
     .split(" ")
     .slice(0, 2)

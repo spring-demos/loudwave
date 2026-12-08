@@ -39,5 +39,5 @@ export function flagCode(flag: string): CountryCode {
 export function SenderMark({ img, name, size = 32 }: { img: string; name: string; size?: number }) {
   if (img === "spotify") return <PlatformLogo id="spotify" size={size} tone="brand" />;
   if (img === "appleMusic") return <PlatformLogo id="apple" size={size} tone="brand" />;
-  return <Avatar name={name} size={size} />;
+  return <Avatar name={name} size={size} src={img in IMG ? IMG[img as ImgKey] : undefined} />;
 }

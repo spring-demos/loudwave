@@ -826,6 +826,12 @@ export function InboxScreen() {
                 return msg ? s.isUnread(msg) : false;
               }}
               onOpen={open}
+              selectedId={sel}
+              isStarred={(id) => s.starred.includes(id)}
+              mark={(x) => {
+                const msg = MESSAGES.find((y) => y.id === x.id);
+                return msg ? <SenderMark img={msg.img} name={msg.from} size={20} /> : null;
+              }}
             />
           ) : (
             <Panel>

@@ -8,3 +8,10 @@
   font-weight: var(--lw-font-weight-medium);
   flex: none;
 }
+
+.photo {
+  display: block;
+  flex: none;
+  border-radius: var(--lw-radius-full);
+  object-fit: cover;
+}

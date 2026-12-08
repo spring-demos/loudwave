@@ -7,6 +7,7 @@ import { EmptyState } from "./EmptyState.tsx";
 import { FormField } from "./FormField.tsx";
 import { Legend } from "./Legend.tsx";
 import { ListRow } from "./ListRow.tsx";
+import { MessageRow } from "./MessageRow.tsx";
 import { MenuItem } from "./MenuItem.tsx";
 import { Metric } from "./Metric.tsx";
 import { NavItem } from "./NavItem.tsx";
@@ -14,7 +15,7 @@ import { RangePicker } from "./RangePicker.tsx";
 import { SearchField } from "./SearchField.tsx";
 import { ShareRow } from "./ShareRow.tsx";
 import { Tabs } from "./Tabs.tsx";
-import { Flag } from "../atoms/index.ts";
+import { Avatar, Flag } from "../atoms/index.ts";
 
 const meta = {
   title: "Molecules/Catalog",
@@ -76,6 +77,24 @@ export const TabSet: Story = {
 export const Rows: Story = {
   render: () => (
     <ListRow title="Midnight Dreams" meta="Sarah Lane · Single" trailing="145,119" unread />
+  ),
+};
+
+export const Message: Story = {
+  render: () => (
+    <div style={{ width: 360 }}>
+      <MessageRow
+        from="Sarah Lane"
+        subject="Stems for the Midnight Dreams remix"
+        preview="Uploaded the vocal stems to the shared folder. I also recorded an alternate bridge, let me know if you want to try it..."
+        time="about 2 hours ago"
+        mark={<Avatar name="Sarah Lane" size={20} src="/media/avatar1.png" />}
+        unread
+        starred
+        selected
+        onClick={() => undefined}
+      />
+    </div>
   ),
 };
 

@@ -3,6 +3,7 @@ export { FormField } from "./FormField.tsx";
 export { Legend } from "./Legend.tsx";
 export { ListRow } from "./ListRow.tsx";
 export { MenuItem } from "./MenuItem.tsx";
+export { MessageRow } from "./MessageRow.tsx";
 export { Metric } from "./Metric.tsx";
 export { NavItem } from "./NavItem.tsx";
 export { RangePicker, type RangeOption } from "./RangePicker.tsx";
