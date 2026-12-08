@@ -2,6 +2,7 @@ import { ArrowUp01Icon, CommandIcon, SearchIcon } from "@hugeicons/core-free-ico
 import type { FormEvent } from "react";
 import { IconButton } from "../atoms/index.ts";
 import { Icon, VisuallyHidden } from "../sub-atoms/index.ts";
+import { cn } from "../cn.ts";
 import styles from "./SearchField.module.css";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   placeholder?: string;
   id?: string;
   label?: string;
+  /** `narrow` keeps the field to the sidebar width in a toolbar. */
+  width?: "full" | "narrow";
 };
 
 export function SearchField({
@@ -20,13 +23,19 @@ export function SearchField({
   placeholder = "Search",
   id = "catalog-search",
   label = "Search",
+  width = "full",
 }: Props) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     onSubmit();
   };
   return (
-    <form className={styles.form} onSubmit={submit} role="search" aria-label={label}>
+    <form
+      className={cn(styles.form, width === "narrow" && styles.narrow)}
+      onSubmit={submit}
+      role="search"
+      aria-label={label}
+    >
       <Icon icon={SearchIcon} size={16} />
       <VisuallyHidden>
         <label htmlFor={id}>{label}</label>

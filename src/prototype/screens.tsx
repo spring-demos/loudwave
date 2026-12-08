@@ -8,8 +8,6 @@ import {
   MailReply01Icon,
   MoreHorizontalIcon,
   MusicNote01Icon,
-  PauseIcon,
-  PlayIcon,
   SmileIcon,
   StarIcon,
   TextAlignLeftIcon,
@@ -21,8 +19,8 @@ import {
   UserAdd01Icon,
   ViewIcon,
 } from "@hugeicons/core-free-icons";
-import { useEffect, useState, type ReactNode } from "react";
-import { Link, useLocation } from "react-router";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import {
   Avatar,
   Badge,
@@ -34,20 +32,49 @@ import {
   IconButton,
   Input,
   PlatformLogo,
-  ProgressBar,
   Textarea,
+  Tile,
 } from "../design-system/atoms/index.ts";
-import { FormField, ListRow, Metric, SearchField, SegmentedControl } from "../design-system/molecules/index.ts";
 import {
+  ActionMenu,
+  BarRow,
+  Breadcrumbs,
+  Figure,
+  Flyout,
+  FormField,
+  ListRow,
+  MediaLink,
+  Metric,
+  Panel,
+  PickMenu,
+  SearchField,
+  SectionHeading,
+  SegmentedControl,
+  Stat,
+} from "../design-system/molecules/index.ts";
+import {
+  ArtCard,
   ChartCard,
   DataTable,
   EditDashboardPopover,
   FeaturedBanner,
   InboxList,
+  MediaPlayer,
   Modal,
+  PageHeader,
+  WorldMap,
   type Column,
 } from "../design-system/organisms/index.ts";
-import { Divider, Dot, Icon, Text } from "../design-system/sub-atoms/index.ts";
+import {
+  Divider,
+  Dot,
+  Grid,
+  Icon,
+  Inline,
+  Stack,
+  Text,
+} from "../design-system/sub-atoms/index.ts";
+import { Page } from "../design-system/templates/index.ts";
 import { formatCount, sum } from "../data/format.ts";
 import { RANGES, SECTION_KEYS, rangeDelta, seriesFor, type RangeId, type SectionKey } from "../data/model.ts";
 import {
@@ -71,24 +98,8 @@ import {
   type Track,
 } from "./data.ts";
 import { useProto } from "./state.tsx";
-import {
-  ActionMenu,
-  BarRow,
-  Crumbs,
-  Figure,
-  NARROW,
-  PanelHead,
-  PickMenu,
-  SenderMark,
-  Stat,
-  Tile,
-  TitleRow,
-  cover,
-  flagCode,
-  useMedia,
-} from "./ui.tsx";
+import { NARROW, SenderMark, cover, flagCode, useMedia } from "./ui.tsx";
 import { routeName, useGo } from "./Shell.tsx";
-import styles from "./layout.module.css";
 
 /* ===== 1. Music distribution analytics ===== */
 
@@ -101,45 +112,7 @@ const WIDGET_OF: Record<SectionKey, string> = {
   topCountries: "countries",
 };
 
-function WorldMap({ active, onPick }: { active: number; onPick: (index: number) => void }) {
-  const dot = DOTS[active];
-  const cx = dot.x + 8;
-  const cy = dot.y + 8;
-  // Tooltip box in the map's own 734 × 427 coordinates, above the dot (below it near the top edge).
-  const tipX = Math.min(734 - 150, Math.max(0, cx - 75));
-  const tipY = cy - 95 < 0 ? cy + 19 : cy - 95;
-  return (
-    <div className={styles.map}>
-      <img className={styles.mapImg} src={IMG.map} alt="World map of streams" />
-      <svg className={styles.mapSvg} viewBox="0 0 734 427">
-        {DOTS.map((d, i) => (
-          <circle
-            key={d.name}
-            className={styles.mapDot}
-            cx={d.x + 8}
-            cy={d.y + 8}
-            r={8}
-            role="button"
-            tabIndex={0}
-            aria-label={`${d.name}, ${fmt(d.streams)} streams`}
-            onMouseEnter={() => onPick(i)}
-            onFocus={() => onPick(i)}
-            onClick={() => onPick(i)}
-          />
-        ))}
-        <g aria-hidden="true" pointerEvents="none">
-          <rect className={styles.mapTip} x={tipX} y={tipY} width={150} height={76} rx={12} />
-          <text className={styles.mapTipTitle} x={tipX + 14} y={tipY + 33}>
-            {dot.name}
-          </text>
-          <text className={styles.mapTipBody} x={tipX + 14} y={tipY + 59}>
-            {fmt(dot.streams)} streams
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
-}
+const MAP_POINTS = DOTS.map((d) => ({ name: d.name, x: d.x, y: d.y, value: fmt(d.streams) }));
 
 export function AnalyticsScreen() {
   const s = useProto();
@@ -175,20 +148,21 @@ export function AnalyticsScreen() {
 
   const lists = [
     H("tracks") ? null : (
-      <section key="tracks" aria-label="Top tracks" className={styles.card}>
-        <PanelHead
-          title="Top tracks"
-          aside={
-            <PickMenu
-              id="tplat"
-              label="Top tracks platform"
-              value={s.trackPlat}
-              options={PLATFORMS}
-              onPick={(v) => s.patch({ trackPlat: v })}
-            />
-          }
-        />
-        <div className={styles.list}>
+      <Panel
+        key="tracks"
+        as="section"
+        label="Top tracks"
+        title="Top tracks"
+        aside={
+          <PickMenu
+            label="Top tracks platform"
+            value={s.trackPlat}
+            options={PLATFORMS}
+            onPick={(v) => s.patch({ trackPlat: v })}
+          />
+        }
+      >
+        <Stack>
           {tracks.map((t) => (
             <ListRow
               key={t.id}
@@ -211,58 +185,65 @@ export function AnalyticsScreen() {
               }
             />
           ))}
-        </div>
-      </section>
+        </Stack>
+      </Panel>
     ),
     H("followers") ? null : (
-      <section key="followers" aria-label="Total followers" className={styles.card}>
-        <PanelHead
-          title="Total followers (592,000)"
-          aside={
-            <PickMenu
-              id="fplat"
-              label="Followers platform"
-              value={s.follPlat}
-              options={PLATFORMS}
-              onPick={(v) => s.patch({ follPlat: v })}
+      <Panel
+        key="followers"
+        as="section"
+        label="Total followers"
+        title="Total followers (592,000)"
+        aside={
+          <PickMenu
+            label="Followers platform"
+            value={s.follPlat}
+            options={PLATFORMS}
+            onPick={(v) => s.patch({ follPlat: v })}
+          />
+        }
+      >
+        <Stack>
+          {FOLLOWERS.map((f) => (
+            <ListRow
+              key={f.name}
+              title={f.name}
+              meta={f.sub}
+              dimmed={s.follPlat !== "All platforms" && s.follPlat !== f.name}
+              leading={
+                <Tile>
+                  {f.kind === "other" ? (
+                    <Icon icon={MusicNote01Icon} size={24} />
+                  ) : (
+                    <PlatformLogo id={f.kind} size={24} />
+                  )}
+                </Tile>
+              }
+              trailing={
+                <Text variant="heading" as="span">
+                  {f.pct}
+                </Text>
+              }
             />
-          }
-        />
-        <div className={styles.list}>
-          {FOLLOWERS.map((f) => {
-            const dim = s.follPlat !== "All platforms" && s.follPlat !== f.name;
-            return (
-              <div key={f.name} className={dim ? `${styles.fade} ${styles.dim}` : styles.fade}>
-                <ListRow
-                  title={f.name}
-                  meta={f.sub}
-                  leading={
-                    <Tile>
-                      {f.kind === "other" ? <Icon icon={MusicNote01Icon} size={24} /> : <PlatformLogo id={f.kind} size={24} />}
-                    </Tile>
-                  }
-                  trailing={
-                    <Text variant="heading" as="span">
-                      {f.pct}
-                    </Text>
-                  }
-                />
-              </div>
-            );
-          })}
-        </div>
-      </section>
+          ))}
+        </Stack>
+      </Panel>
     ),
   ].filter(Boolean);
 
   return (
-    <div className={styles.page}>
-      <TitleRow
+    <Page>
+      <PageHeader
         crumbs={[{ label: "Music distribution analytics" }]}
         title="Music distribution analytics"
         actions={
           <>
-            <PickMenu id="period" label="Period" value={s.period} options={PERIODS} onPick={(v) => s.patch({ period: v })} />
+            <PickMenu
+              label="Period"
+              value={s.period}
+              options={PERIODS}
+              onPick={(v) => s.patch({ period: v })}
+            />
             <EditDashboardPopover
               sections={sections}
               onToggle={(key) => s.toggleWidget(WIDGET_OF[key])}
@@ -274,27 +255,28 @@ export function AnalyticsScreen() {
           </>
         }
       />
-      <div className={styles.bannerTheme}>
-        <FeaturedBanner
-          cover={IMG.banner}
-          eyebrow=""
-          title="Midnight Dreams leads this month"
-          artist=""
-          description="145,119 streams across 9 platforms, with new listeners in 42 countries since the Fresh Finds placement."
-          meta=""
-          action="View track"
-          to="/track/midnight-dreams"
-        />
-      </div>
-      {stats.length ? <div className={styles.row}>{stats}</div> : null}
-      {lists.length ? <div className={styles.pair}>{lists}</div> : null}
+      <FeaturedBanner
+        tone="highlight"
+        cover={IMG.banner}
+        eyebrow=""
+        title="Midnight Dreams leads this month"
+        artist=""
+        description="145,119 streams across 9 platforms, with new listeners in 42 countries since the Fresh Finds placement."
+        meta=""
+        action="View track"
+        to="/track/midnight-dreams"
+      />
+      {stats.length ? <Grid layout="stats">{stats}</Grid> : null}
+      {lists.length ? <Grid layout="panels">{lists}</Grid> : null}
       {H("countries") ? null : (
-        <section aria-label="Top streaming countries" className={styles.card}>
-          <Text variant="heading" tone="secondary">
-            Top streaming countries
-          </Text>
-          <div className={styles.countries}>
-            <div className={styles.list}>
+        <Panel
+          as="section"
+          label="Top streaming countries"
+          title="Top streaming countries"
+          titleTone="secondary"
+        >
+          <Grid layout="aside">
+            <Stack>
               {COUNTRIES.map((c) => (
                 <ListRow
                   key={c.name}
@@ -311,12 +293,19 @@ export function AnalyticsScreen() {
                   }}
                 />
               ))}
-            </div>
-            <WorldMap active={s.mapDot} onPick={(i) => s.patch({ mapDot: i })} />
-          </div>
-        </section>
+            </Stack>
+            <WorldMap
+              src={IMG.map}
+              alt="World map of streams"
+              points={MAP_POINTS}
+              unit="streams"
+              active={s.mapDot}
+              onPick={(i) => s.patch({ mapDot: i })}
+            />
+          </Grid>
+        </Panel>
       )}
-    </div>
+    </Page>
   );
 }
 
@@ -350,8 +339,8 @@ export function InsightsScreen() {
     s.showToast("Report exported as CSV");
   };
   return (
-    <div className={styles.page}>
-      <TitleRow
+    <Page>
+      <PageHeader
         crumbs={[{ label: "Analytics hub", to: "/" }, { label: "Insights & growth" }]}
         title="Insights & growth"
         actions={
@@ -360,19 +349,31 @@ export function InsightsScreen() {
           </Button>
         }
       />
-      <div>
+      <Inline>
         <SegmentedControl
           label="Platform"
           value={s.insPlat}
           onChange={(id) => s.patch({ insPlat: id })}
           options={PLATFORMS.map((p) => ({ id: p, label: `${p} ${counts[p]}` }))}
         />
-      </div>
-      <div className={styles.grid3}>
-        <Metric label="Monthly listeners" value={fmt(ml)} hint="Unique listeners in the last 28 days" />
-        <Metric label="New followers" value={`+${fmt(18240 * share)}`} hint="Followers gained this month" />
-        <Metric label="Avg. listen time" value="2:41" hint="Average per stream, all tracks" />
-      </div>
+      </Inline>
+      <Grid layout="thirds">
+        <Metric
+          label="Monthly listeners"
+          value={fmt(ml)}
+          hint="Unique listeners in the last 28 days"
+        />
+        <Metric
+          label="New followers"
+          value={`+${fmt(18240 * share)}`}
+          hint="Followers gained this month"
+        />
+        <Metric
+          label="Avg. listen time"
+          value="2:41"
+          hint="Average per stream, all tracks"
+        />
+      </Grid>
       <ChartCard
         title="Streams over time"
         value={formatCount(sum(points.map((point) => point.value)))}
@@ -382,10 +383,9 @@ export function InsightsScreen() {
         range={range}
         onRangeChange={(next) => s.patch({ range: next })}
       />
-      <div className={styles.grid2}>
-        <section aria-label="Top cities" className={styles.card}>
-          <PanelHead title="Top cities" meta={s.insPlat} />
-          <div className={styles.list}>
+      <Grid layout="halves">
+        <Panel as="section" label="Top cities" title="Top cities" meta={s.insPlat}>
+          <Stack>
             {CITIES.map((c) => (
               <ListRow
                 key={c.name}
@@ -399,11 +399,15 @@ export function InsightsScreen() {
                 trailing={<Figure value={fmt(c.streams * share)} unit="streams" />}
               />
             ))}
-          </div>
-        </section>
-        <section aria-label="Top playlists" className={styles.card}>
-          <PanelHead title="Top playlists" meta={`${PLAYLISTS.length} playlists`} />
-          <div className={styles.list}>
+          </Stack>
+        </Panel>
+        <Panel
+          as="section"
+          label="Top playlists"
+          title="Top playlists"
+          meta={`${PLAYLISTS.length} playlists`}
+        >
+          <Stack>
             {PLAYLISTS.map((pl) => (
               <ListRow
                 key={pl.name}
@@ -417,103 +421,109 @@ export function InsightsScreen() {
                 trailing={<Figure value={fmt(pl.streams * share)} unit="streams" />}
               />
             ))}
-          </div>
-        </section>
-      </div>
-      <div className={styles.grid2}>
-        <section aria-label="Listener age" className={styles.card}>
-          <PanelHead title="Listener age" meta="All listeners" />
-          <div className={styles.stack}>
+          </Stack>
+        </Panel>
+      </Grid>
+      <Grid layout="halves">
+        <Panel
+          as="section"
+          label="Listener age"
+          title="Listener age"
+          meta="All listeners"
+        >
+          <Stack gap={5}>
             {AGES.map((a) => (
               <BarRow key={a.l} label={a.l} share={a.v} />
             ))}
-          </div>
-        </section>
-        <section aria-label="Traffic sources" className={styles.card}>
-          <PanelHead title="Traffic sources" meta="Share of streams" />
-          <div className={styles.stack}>
+          </Stack>
+        </Panel>
+        <Panel
+          as="section"
+          label="Traffic sources"
+          title="Traffic sources"
+          meta="Share of streams"
+        >
+          <Stack gap={5}>
             {SOURCES.map((a) => (
               <BarRow key={a.l} label={a.l} share={a.v} />
             ))}
-          </div>
-        </section>
-      </div>
-      <div className={styles.grid3}>
-        <Metric label="Saves" value={fmt(87890 * share)} hint="Listeners who saved a track" />
-        <Metric label="Shares" value={fmt(6412 * share)} hint="Shared to stories and chats" />
-        <Metric label="Playlist adds" value={fmt(14236 * share)} hint="Added to listener playlists" />
-      </div>
-      <div className={styles.grid2}>
-        <section aria-label="Listener retention" className={styles.card}>
-          <PanelHead title="Listener retention" meta="Live tracks" />
-          <div className={styles.grid3}>
+          </Stack>
+        </Panel>
+      </Grid>
+      <Grid layout="thirds">
+        <Metric
+          label="Saves"
+          value={fmt(87890 * share)}
+          hint="Listeners who saved a track"
+        />
+        <Metric
+          label="Shares"
+          value={fmt(6412 * share)}
+          hint="Shared to stories and chats"
+        />
+        <Metric
+          label="Playlist adds"
+          value={fmt(14236 * share)}
+          hint="Added to listener playlists"
+        />
+      </Grid>
+      <Grid layout="halves">
+        <Panel
+          as="section"
+          label="Listener retention"
+          title="Listener retention"
+          meta="Live tracks"
+        >
+          <Grid layout="thirds">
             <Stat label="Completion rate" value="68%" hint="Played to the end" />
             <Stat label="Skip rate" value="18%" hint="Skipped in 30 seconds" />
             <Stat label="Repeat listens" value="2.3x" hint="Plays per listener" />
-          </div>
+          </Grid>
           <Divider />
-          <div className={styles.stack}>
+          <Stack gap={5}>
             <Text variant="label" tone="secondary">
               Completion by track
             </Text>
             {RETENTION.map((a) => (
               <BarRow key={a.l} label={a.l} share={a.v} />
             ))}
-          </div>
-        </section>
-        <section aria-label="New vs returning listeners" className={styles.card}>
-          <PanelHead title="New vs returning listeners" meta="Last 28 days" />
-          <div className={styles.grid3}>
-            <Stat label="New listeners" value={`${newPct}%`} hint={`${fmt((ml * newPct) / 100)} this month`} />
-            <Stat label="Returning" value={`${100 - newPct}%`} hint={`${fmt((ml * (100 - newPct)) / 100)} this month`} />
+          </Stack>
+        </Panel>
+        <Panel
+          as="section"
+          label="New vs returning listeners"
+          title="New vs returning listeners"
+          meta="Last 28 days"
+        >
+          <Grid layout="thirds">
+            <Stat
+              label="New listeners"
+              value={`${newPct}%`}
+              hint={`${fmt((ml * newPct) / 100)} this month`}
+            />
+            <Stat
+              label="Returning"
+              value={`${100 - newPct}%`}
+              hint={`${fmt((ml * (100 - newPct)) / 100)} this month`}
+            />
             <Stat label="New listener growth" value="+12%" hint="From last month" />
-          </div>
+          </Grid>
           <Divider />
-          <div className={styles.stack}>
+          <Stack gap={5}>
             <Text variant="label" tone="secondary">
               How new listeners found you
             </Text>
             {DISCOVERY.map((a) => (
               <BarRow key={a.l} label={a.l} share={a.v} />
             ))}
-          </div>
-        </section>
-      </div>
-    </div>
+          </Stack>
+        </Panel>
+      </Grid>
+    </Page>
   );
 }
 
 /* ===== 3. Release studio ===== */
-
-function SectionTitle({ title, body }: { title: string; body: string }) {
-  return (
-    <div className={styles.stat}>
-      <Text variant="title" as="h2">
-        {title}
-      </Text>
-      <Text variant="body" tone="secondary">
-        {body}
-      </Text>
-    </div>
-  );
-}
-
-function ArtCard({ art, title, body, children }: { art: string; title: string; body: string; children: ReactNode }) {
-  return (
-    <article className={styles.artCard}>
-      <div className={styles.art}>
-        <Cover src={art} alt="" size={400} />
-      </div>
-      <Text variant="heading" as="h3">
-        {title}
-      </Text>
-      <Text variant="body" tone="secondary">
-        {body}
-      </Text>
-      <div className={styles.artFoot}>{children}</div>
-    </article>
-  );
-}
 
 export function StudioScreen() {
   const s = useProto();
@@ -522,9 +532,9 @@ export function StudioScreen() {
   const list = s.releases.filter((r) => s.studioTab === "All" || r.type === s.studioTab);
   const placed = PLAYLISTS.filter((p) => p.cover);
   return (
-    <div className={`${styles.page} ${styles.pageLoose}`}>
-      <div className={styles.page}>
-        <TitleRow
+    <Page spacing="loose">
+      <Stack gap={6}>
+        <PageHeader
           crumbs={[{ label: "Studio home", to: "/studio" }, { label: "Releases" }]}
           title="Release studio"
           actions={
@@ -533,16 +543,19 @@ export function StudioScreen() {
             </Button>
           }
         />
-        <div>
+        <Inline>
           <SegmentedControl
             label="Release type"
             value={s.studioTab}
             onChange={(id) => s.patch({ studioTab: id })}
             options={types.map((t) => ({ id: t, label: `${t} ${count(t)}` }))}
           />
-        </div>
-        <SectionTitle title="Your releases" body="Choose a release below to see its stats or send it to more platforms." />
-        <div className={styles.cards}>
+        </Inline>
+        <SectionHeading
+          title="Your releases"
+          description="Choose a release below to see its stats or send it to more platforms."
+        />
+        <Grid layout="cards">
           {list.map((r) => (
             <ArtCard key={r.id} art={cover(r.cover)} title={r.title} body={r.desc}>
               <Badge tone={r.status === "Live" ? "positive" : "neutral"}>{r.status}</Badge>
@@ -551,28 +564,32 @@ export function StudioScreen() {
               </Button>
             </ArtCard>
           ))}
-        </div>
-      </div>
-      <div className={styles.page}>
-        <SectionTitle
+        </Grid>
+      </Stack>
+      <Stack gap={6}>
+        <SectionHeading
           title="Playlist placements"
-          body="The newest playlists featuring your releases, with streams from each one this month."
+          description="The newest playlists featuring your releases, with streams from each one this month."
         />
-        <div className={styles.cards}>
+        <Grid layout="cards">
           {placed.map((p) => {
             const t = s.tracks.find((x) => x.id === p.track);
             return (
-              <Link key={p.name} to={`/track/${p.track}`} className={styles.cardLink}>
-                <ArtCard art={cover(p.cover!)} title={p.name} body={`${p.sub}. Features ${t?.title ?? "your release"}.`}>
-                  <Badge>{p.added}</Badge>
-                  <Text variant="label">{fmt(p.streams)} streams</Text>
-                </ArtCard>
-              </Link>
+              <ArtCard
+                key={p.name}
+                to={`/track/${p.track}`}
+                art={cover(p.cover!)}
+                title={p.name}
+                body={`${p.sub}. Features ${t?.title ?? "your release"}.`}
+              >
+                <Badge>{p.added}</Badge>
+                <Text variant="label">{fmt(p.streams)} streams</Text>
+              </ArtCard>
             );
           })}
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Stack>
+    </Page>
   );
 }
 
@@ -598,15 +615,12 @@ export function LibraryScreen() {
       header: "Track",
       sort: (t) => t.title,
       cell: (t) => (
-        <Link to={`/track/${t.id}`} className={styles.trackCell}>
-          <Cover src={cover(t.cover)} alt="" size={40} />
-          <span className={styles.column}>
-            <Text variant="label">{t.title}</Text>
-            <Text variant="caption" tone="secondary">
-              {t.sub}
-            </Text>
-          </span>
-        </Link>
+        <MediaLink
+          to={`/track/${t.id}`}
+          src={cover(t.cover)}
+          title={t.title}
+          meta={t.sub}
+        />
       ),
     },
     {
@@ -616,12 +630,12 @@ export function LibraryScreen() {
       width: narrow ? "fit" : "fill",
       cell: (t) =>
         narrow ? (
-          <span className={styles.cellStack}>
+          <Stack gap={1} align="start">
             <Badge tone={t.status === "Live" ? "positive" : "neutral"}>{t.status}</Badge>
             <Text variant="caption" tone="secondary">
               {t.platforms ? `${t.platforms} platforms` : "Not sent"}
             </Text>
-          </span>
+          </Stack>
         ) : (
           <Badge tone={t.status === "Live" ? "positive" : "neutral"}>{t.status}</Badge>
         ),
@@ -652,12 +666,11 @@ export function LibraryScreen() {
       width: narrow ? "fit" : "fill",
       sort: (t) => dv(t.released),
       cell: (t) => (
-        <div className={styles.split}>
+        <Inline gap={3} justify="between">
           <Text variant="label" tone="secondary">
             {t.released}
           </Text>
           <ActionMenu
-            id={`row-${t.id}`}
             label={`More actions for ${t.title}`}
             icon={MoreHorizontalIcon}
             items={[
@@ -672,15 +685,15 @@ export function LibraryScreen() {
               { label: "Delete track", onSelect: () => setRemovingId(t.id) },
             ]}
           />
-        </div>
+        </Inline>
       ),
     },
   ];
   const columns = narrow ? allColumns.filter((column) => column.id !== "platforms") : allColumns;
 
   return (
-    <div className={styles.page}>
-      <TitleRow
+    <Page>
+      <PageHeader
         crumbs={[{ label: "Music folder", to: "/library" }, { label: "All tracks" }]}
         title="Music folder"
         actions={
@@ -689,24 +702,23 @@ export function LibraryScreen() {
           </Button>
         }
       />
-      <div className={styles.toolbar}>
+      <Inline gap={3} justify="between" wrap>
         <SegmentedControl
           label="Track status"
           value={s.libTab}
           onChange={(id) => s.patch({ libTab: id })}
           options={tabs.map((t) => ({ id: t, label: `${t} ${s.tracks.filter((x) => inTab(x.status, t)).length}` }))}
         />
-        <div className={styles.searchBox}>
-          <SearchField
-            id="track-search"
-            label="Search tracks"
-            placeholder="Search tracks"
-            value={s.libQuery}
-            onChange={(value) => s.patch({ libQuery: value })}
-            onSubmit={() => undefined}
-          />
-        </div>
-      </div>
+        <SearchField
+          id="track-search"
+          label="Search tracks"
+          placeholder="Search tracks"
+          width="narrow"
+          value={s.libQuery}
+          onChange={(value) => s.patch({ libQuery: value })}
+          onSubmit={() => undefined}
+        />
+      </Inline>
       <DataTable
         caption="All tracks"
         columns={columns}
@@ -721,7 +733,7 @@ export function LibraryScreen() {
           if (gone) s.showToast(`${gone.title} deleted`);
         }}
       />
-    </div>
+    </Page>
   );
 }
 
@@ -747,7 +759,7 @@ export function InboxScreen() {
       markedUnread: s.markedUnread.filter((x) => x !== id),
     });
   const archive = (id: string) => {
-    s.patch({ deleted: [...s.deleted, id], pop: null });
+    s.patch({ deleted: [...s.deleted, id] });
     s.showToast("Message archived");
   };
   const starred = m ? s.starred.includes(m.id) : false;
@@ -769,8 +781,8 @@ export function InboxScreen() {
   };
 
   return (
-    <div className={styles.page}>
-      <TitleRow
+    <Page>
+      <PageHeader
         crumbs={[{ label: "Studio home", to: "/studio" }, { label: "Message center" }]}
         title="Message center"
         actions={
@@ -785,9 +797,9 @@ export function InboxScreen() {
           </Button>
         }
       />
-      <div className={styles.inbox}>
-        <div className={styles.stackTight}>
-          <div>
+      <Grid layout="list-detail">
+        <Stack gap={3}>
+          <Inline>
             <SegmentedControl
               label="Message folders"
               value={s.inboxTab}
@@ -797,7 +809,7 @@ export function InboxScreen() {
                 { id: "priority", label: `Priority ${pri}` },
               ]}
             />
-          </div>
+          </Inline>
           {list.length ? (
             <InboxList
               messages={list.map((x) => ({
@@ -815,23 +827,23 @@ export function InboxScreen() {
               onOpen={open}
             />
           ) : (
-            <div className={styles.card}>
+            <Panel>
               <Text variant="body" tone="secondary">
                 Nothing here yet.
               </Text>
-            </div>
+            </Panel>
           )}
-        </div>
+        </Stack>
         {!m ? (
-          <div className={styles.card}>
+          <Panel>
             <Text variant="body" tone="secondary">
               No messages here.
             </Text>
-          </div>
+          </Panel>
         ) : (
-          <article aria-label={m.subj} className={styles.card}>
-            <div className={styles.split}>
-              <div className={styles.inlineTight}>
+          <Panel as="article" label={m.subj}>
+            <Inline gap={3} justify="between">
+              <Inline gap={1}>
                 <IconButton
                   icon={Calendar03Icon}
                   label="Remind me"
@@ -855,7 +867,6 @@ export function InboxScreen() {
                   }
                 />
                 <ActionMenu
-                  id="msgmore"
                   label="More actions"
                   icon={MoreHorizontalIcon}
                   align="left"
@@ -870,47 +881,47 @@ export function InboxScreen() {
                     { label: "Archive", onSelect: () => archive(m.id) },
                   ]}
                 />
-              </div>
-              <div className={styles.inline}>
-                <div className={styles.columnEnd}>
+              </Inline>
+              <Inline gap={3}>
+                <Stack align="end">
                   <Text variant="label">{m.from}</Text>
                   <Text variant="caption" tone="secondary">
                     {m.tag}
                   </Text>
-                </div>
+                </Stack>
                 <SenderMark img={m.img} name={m.from} size={32} />
-              </div>
-            </div>
+              </Inline>
+            </Inline>
             <Divider />
             <Text variant="title" as="h2">
               {m.subj}
             </Text>
-            <div className={styles.splitTop}>
-              <div className={styles.inline}>
+            <Inline gap={3} justify="between" align="start">
+              <Inline gap={3}>
                 <SenderMark img={m.img} name={m.from} size={32} />
-                <div className={styles.column}>
-                  <div className={styles.inlineTight}>
+                <Stack>
+                  <Inline gap={1}>
                     <Text variant="label">{m.from}</Text>
                     <Text variant="caption" tone="secondary">{`<${m.email}>`}</Text>
-                  </div>
+                  </Inline>
                   <Text variant="caption" tone="secondary">
                     to me, Studio team
                   </Text>
-                </div>
-              </div>
+                </Stack>
+              </Inline>
               <Text variant="caption" tone="secondary">
                 {m.date}
               </Text>
-            </div>
-            <div className={styles.stackTight}>
+            </Inline>
+            <Stack gap={3}>
               {m.body.map((p) => (
                 <Text key={p} variant="body">
                   {p}
                 </Text>
               ))}
-            </div>
+            </Stack>
             {(s.replies[m.id] || []).map((r) => (
-              <div key={r} className={styles.reply}>
+              <Panel key={r} variant="outline" size="small">
                 <Text variant="label">
                   You{" "}
                   <Text as="span" variant="caption" tone="secondary">
@@ -918,25 +929,28 @@ export function InboxScreen() {
                   </Text>
                 </Text>
                 <Text variant="body">{r}</Text>
-              </div>
+              </Panel>
             ))}
             <Divider />
-            <div className={styles.stackTight}>
+            <Stack gap={3}>
               <Text variant="caption" tone="secondary">
                 Quick Actions
               </Text>
               {s.handled[m.id] ? (
-                <div className={styles.inlineTight}>
-                  <span className={styles.positive}>
-                    <Icon icon={Tick02Icon} size={16} />
-                  </span>
+                <Inline gap={1}>
+                  <Icon icon={Tick02Icon} size={16} tone="positive" />
                   <Text variant="label" tone="positive">
                     {s.handled[m.id]}
                   </Text>
-                </div>
+                </Inline>
               ) : (
-                <div className={styles.inlineSmall}>
-                  <Button variant="secondary" size="small" icon={ThumbsUpIcon} onClick={() => handle(m.qa[0])}>
+                <Inline gap={2}>
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    icon={ThumbsUpIcon}
+                    onClick={() => handle(m.qa[0])}
+                  >
                     {m.qa[0]}
                   </Button>
                   <Button variant="secondary" size="small" icon={ThumbsDownIcon} onClick={() => handle(m.qa[1])}>
@@ -950,12 +964,12 @@ export function InboxScreen() {
                   >
                     Reply
                   </Button>
-                </div>
+                </Inline>
               )}
-            </div>
+            </Stack>
             <Divider />
-            <div className={styles.stackTight}>
-              <div className={styles.inlineTight}>
+            <Stack gap={3}>
+              <Inline gap={1}>
                 {tools.map((tool) => (
                   <IconButton
                     key={tool.key}
@@ -974,7 +988,7 @@ export function InboxScreen() {
                     onClick={() => s.showToast("Attachments are off in this prototype")}
                   />
                 ))}
-              </div>
+              </Inline>
               <Textarea
                 id="reply"
                 aria-label="Reply"
@@ -982,12 +996,10 @@ export function InboxScreen() {
                 rows={3}
                 value={reply}
                 onChange={(e) => setReply(e.target.value)}
-                style={{
-                  fontWeight: s.tools.kBold ? "var(--lw-font-weight-bold)" : undefined,
-                  fontStyle: s.tools.kItalic ? "italic" : undefined,
-                }}
+                bold={!!s.tools.kBold}
+                italic={!!s.tools.kItalic}
               />
-              <div className={styles.actionsEnd}>
+              <Inline gap={2} justify="end">
                 <Button variant="ghost" onClick={() => s.showToast("Draft saved")}>
                   Drafts
                 </Button>
@@ -1006,12 +1018,12 @@ export function InboxScreen() {
                 >
                   Send Reply
                 </Button>
-              </div>
-            </div>
-          </article>
+              </Inline>
+            </Stack>
+          </Panel>
         )}
-      </div>
-    </div>
+      </Grid>
+    </Page>
   );
 }
 
@@ -1032,7 +1044,6 @@ export function TrackScreen() {
   ];
   const [mm, ss] = t.dur.split(":").map(Number);
   const durS = mm * 60 + ss;
-  const tf = (sec: number) => Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
   useEffect(() => {
     if (!s.playing) return;
     const id = window.setInterval(() => {
@@ -1041,9 +1052,12 @@ export function TrackScreen() {
     return () => window.clearInterval(id);
   }, [s, s.playing, s.playPos, durS]);
   return (
-    <div className={`${styles.page} ${styles.pageTrack}`}>
-      <div className={styles.split}>
-        <Crumbs items={[{ label: "Music folder", to: "/library" }, { label: t.title }]} />
+    <Page spacing="relaxed">
+      <Inline gap={3} justify="between">
+        <Breadcrumbs
+          home="/"
+          items={[{ label: "Music folder", to: "/library" }, { label: t.title }]}
+        />
         <Button
           variant="secondary"
           onClick={() => {
@@ -1053,176 +1067,176 @@ export function TrackScreen() {
         >
           Share
         </Button>
-      </div>
-      <div className={styles.stackSmall}>
+      </Inline>
+      <Stack gap={4}>
         <Text variant="display" as="h1">
           {t.title}
         </Text>
-        <div className={styles.metaLine}>
-          <div className={styles.inlineSmall}>
-            <Avatar name={feat ? feat[1] : "Alexandra Johnson"} size={24} />
-            {feat ? (
-              <Button
-                variant="ghost"
-                size="small"
-                aria-expanded={s.profileOpen}
-                onClick={() => s.patch({ profileOpen: !s.profileOpen })}
-              >
-                {feat[1]}
-              </Button>
-            ) : (
-              <Text variant="label">Alexandra Johnson</Text>
-            )}
-          </div>
-          <Dot />
-          <span className={styles.metaItem}>
-            <Icon icon={Calendar03Icon} size={14} />
-            <Text variant="label" tone="secondary">
-              {t.released}
-            </Text>
-          </span>
-          <Dot />
-          <span className={styles.metaItem}>
-            <Icon icon={Clock01Icon} size={14} />
-            <Text variant="label" tone="secondary">
-              {t.dur}
-            </Text>
-          </span>
-          <Dot />
-          <span className={styles.metaItem}>
-            <Icon icon={ViewIcon} size={14} />
-            <Text variant="label" tone="secondary">
-              {live ? `${kShort(t.streams)} streams` : t.status}
-            </Text>
-          </span>
-          {feat && s.profileOpen ? (
-            <div className={styles.profile} role="dialog" aria-label={feat[1]}>
-              <div className={styles.split}>
-                <div className={styles.inline}>
+        <Flyout
+          open={!!feat && s.profileOpen}
+          label={feat ? feat[1] : ""}
+          anchor={
+            <Inline gap={3} wrap>
+              <Inline gap={2}>
+                <Avatar name={feat ? feat[1] : "Alexandra Johnson"} size={24} />
+                {feat ? (
+                  <Button
+                    variant="ghost"
+                    size="small"
+                    aria-expanded={s.profileOpen}
+                    onClick={() => s.patch({ profileOpen: !s.profileOpen })}
+                  >
+                    {feat[1]}
+                  </Button>
+                ) : (
+                  <Text variant="label">Alexandra Johnson</Text>
+                )}
+              </Inline>
+              <Dot />
+              <Inline gap={1}>
+                <Icon icon={Calendar03Icon} size={14} tone="secondary" />
+                <Text variant="label" tone="secondary">
+                  {t.released}
+                </Text>
+              </Inline>
+              <Dot />
+              <Inline gap={1}>
+                <Icon icon={Clock01Icon} size={14} tone="secondary" />
+                <Text variant="label" tone="secondary">
+                  {t.dur}
+                </Text>
+              </Inline>
+              <Dot />
+              <Inline gap={1}>
+                <Icon icon={ViewIcon} size={14} tone="secondary" />
+                <Text variant="label" tone="secondary">
+                  {live ? `${kShort(t.streams)} streams` : t.status}
+                </Text>
+              </Inline>
+            </Inline>
+          }
+        >
+          {feat ? (
+            <>
+              <Inline gap={3} justify="between">
+                <Inline gap={3}>
                   <Avatar name={feat[1]} size={48} />
-                  <div className={styles.column}>
+                  <Stack>
                     <Text variant="heading" as="p">
                       {feat[1]}
                     </Text>
                     <Text variant="body" tone="secondary">
                       @{feat[1].toLowerCase().replace(/\s/g, "")}
                     </Text>
-                  </div>
-                </div>
+                  </Stack>
+                </Inline>
                 <Button
                   variant={following ? "secondary" : "primary"}
                   onClick={() => s.patch({ following: { ...s.following, [feat[1]]: !following } })}
                 >
                   {following ? "Following" : "Follow"}
                 </Button>
-              </div>
+              </Inline>
               <Text variant="body">
                 {feat[1] === "Sarah Lane"
                   ? "Singer and songwriter from Brooklyn. Late night pop, big harmonies and live strings."
                   : "Producer and multi-instrumentalist. Co-founder of Lowkey Records."}
               </Text>
-              <div className={styles.inline}>
-                <span className={styles.inlineTight}>
+              <Inline gap={3}>
+                <Inline gap={1}>
                   <Text variant="label">{following ? "12.6k" : "12.5k"}</Text>
                   <Text variant="label" tone="secondary">
                     Followers
                   </Text>
-                </span>
+                </Inline>
                 <Dot />
-                <span className={styles.inlineTight}>
+                <Inline gap={1}>
                   <Text variant="label">482</Text>
                   <Text variant="label" tone="secondary">
                     Following
                   </Text>
-                </span>
-              </div>
-              <span className={styles.metaItem}>
-                <Icon icon={Calendar03Icon} size={14} />
+                </Inline>
+              </Inline>
+              <Inline gap={1}>
+                <Icon icon={Calendar03Icon} size={14} tone="secondary" />
                 <Text variant="caption" tone="secondary">
                   Joined December 2021
                 </Text>
-              </span>
-            </div>
+              </Inline>
+            </>
           ) : null}
-        </div>
+        </Flyout>
         <Text variant="title" tone="secondary" as="p">
           {t.lede}
         </Text>
-      </div>
-      <figure className={styles.hero}>
-        <div className={styles.media}>
-          <Cover src={cover(t.hero || t.cover)} alt={`Mood image for ${t.title}`} size={1280} />
-          <div className={styles.player}>
-            <IconButton
-              icon={s.playing ? PauseIcon : PlayIcon}
-              label={s.playing ? `Pause ${t.title}` : `Play ${t.title}`}
-              variant="primary"
-              onClick={() => s.patch({ playing: !s.playing })}
-            />
-            <div className={styles.column}>
-              <Text variant="label">{t.title}</Text>
-              <Text variant="caption" tone="secondary">
-                {t.sub}
-              </Text>
-            </div>
-            <div
-              className={styles.seek}
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                s.patch({ playPos: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) });
-              }}
-            >
-              <ProgressBar label="Playback position" value={Math.round(s.playPos * durS)} max={durS} />
-            </div>
-            <Text variant="caption">
-              {tf(Math.round(s.playPos * durS))} / {t.dur}
-            </Text>
-          </div>
-        </div>
-        <figcaption className={styles.center}>
-          <Text variant="caption" tone="secondary">
+      </Stack>
+      <MediaPlayer
+        src={cover(t.hero || t.cover)}
+        alt={`Mood image for ${t.title}`}
+        title={t.title}
+        subtitle={t.sub}
+        playing={s.playing}
+        onPlayToggle={() => s.patch({ playing: !s.playing })}
+        position={Math.round(s.playPos * durS)}
+        duration={durS}
+        onSeek={(fraction) => s.patch({ playPos: fraction })}
+        caption={
+          <>
             {t.title}, {t.released === "Draft" ? "not released yet" : "released " + t.released}.
-          </Text>
-        </figcaption>
-      </figure>
-      <div className={styles.grid3}>
+          </>
+        }
+      />
+      <Grid layout="thirds">
         <Metric
           label="Streams"
           value={live ? fmt(t.streams) : "0"}
           hint={live ? `+${t.delta} from last month` : "No streams yet"}
         />
-        <Metric label="Saves" value={fmt(t.saves)} hint="Listeners who saved to library" />
-        <Metric label="Completion rate" value={`${t.completion}%`} hint="Listeners who complete the track" />
-      </div>
-      <div className={styles.grid2}>
-        <section aria-label="Streams by platform" className={styles.card}>
-          <PanelHead title="Streams by platform" meta={`${t.platforms} platforms`} />
-          <div className={styles.stack}>
+        <Metric
+          label="Saves"
+          value={fmt(t.saves)}
+          hint="Listeners who saved to library"
+        />
+        <Metric
+          label="Completion rate"
+          value={`${t.completion}%`}
+          hint="Listeners who complete the track"
+        />
+      </Grid>
+      <Grid layout="halves">
+        <Panel
+          as="section"
+          label="Streams by platform"
+          title="Streams by platform"
+          meta={`${t.platforms} platforms`}
+        >
+          <Stack gap={5}>
             {plat.map(([l, v]) => (
               <BarRow key={l} label={l} value={live ? fmt((t.streams * v) / 100) : "0"} share={live ? v : 0} />
             ))}
-          </div>
-        </section>
-        <section aria-label="Listener demographics" className={styles.card}>
-          <PanelHead
-            title="Listener demographics"
-            aside={
-              <span className={styles.inlineTight}>
-                <Dot tone="positive" />
-                <Text variant="caption" tone="positive">
-                  Live
-                </Text>
-              </span>
-            }
-          />
-          <div className={styles.stack}>
+          </Stack>
+        </Panel>
+        <Panel
+          as="section"
+          label="Listener demographics"
+          title="Listener demographics"
+          aside={
+            <Inline gap={1}>
+              <Dot tone="positive" />
+              <Text variant="caption" tone="positive">
+                Live
+              </Text>
+            </Inline>
+          }
+        >
+          <Stack gap={5}>
             {AGES.map((a) => (
               <BarRow key={a.l} label={a.l} share={a.v} />
             ))}
-          </div>
-        </section>
-      </div>
-    </div>
+          </Stack>
+        </Panel>
+      </Grid>
+    </Page>
   );
 }
 
@@ -1326,8 +1340,8 @@ export function Modals() {
         <Text variant="body" tone="secondary">
           Add a new track to your Music folder.
         </Text>
-        <div className={styles.form}>
-          <div className={styles.upload}>
+        <Stack gap={4}>
+          <Panel variant="outline" gap={2} align="start">
             <Text variant="label">Audio file</Text>
             <FileInput
               label="Choose an audio file"
@@ -1341,14 +1355,14 @@ export function Modals() {
             <Text variant="caption" tone="secondary">
               {fileLabel}
             </Text>
-          </div>
+          </Panel>
           <FormField label="Track title" htmlFor="ut">
             <Input id="ut" placeholder="Track title" value={title} onChange={(e) => setTitle(e.target.value)} />
           </FormField>
           <FormField label="Featured artist (optional)" htmlFor="ua">
             <Input id="ua" placeholder="Artist name" value={artist} onChange={(e) => setArtist(e.target.value)} />
           </FormField>
-        </div>
+        </Stack>
       </Modal>
       <Modal
         open={s.modal === "release"}
@@ -1368,11 +1382,11 @@ export function Modals() {
         <Text variant="body" tone="secondary">
           Pick what you are releasing and where it should go.
         </Text>
-        <div className={styles.form}>
+        <Stack gap={4}>
           <FormField label="Release title" htmlFor="rt">
             <Input id="rt" placeholder="Release title" value={relTitle} onChange={(e) => setRelTitle(e.target.value)} />
           </FormField>
-          <div className={styles.field}>
+          <Stack gap={2} align="start">
             <Text variant="label">Type</Text>
             <SegmentedControl
               label="Release type"
@@ -1380,19 +1394,19 @@ export function Modals() {
               onChange={setRelType}
               options={["Single", "EP", "Album"].map((t) => ({ id: t, label: t }))}
             />
-          </div>
-          <div className={styles.field}>
+          </Stack>
+          <Stack gap={2} align="start">
             <Text variant="label">Platforms</Text>
-            <div className={styles.checkGrid}>
+            <Grid layout="options">
               {PLATFORM_CHOICES.map((p) => (
                 <Checkbox key={p} label={p} checked={relPlat[p]} onChange={(on) => setRelPlat({ ...relPlat, [p]: on })} />
               ))}
-            </div>
-          </div>
+            </Grid>
+          </Stack>
           <FormField label="Release date" htmlFor="rd">
             <Input id="rd" value={relDate} onChange={(e) => setRelDate(e.target.value)} />
           </FormField>
-        </div>
+        </Stack>
       </Modal>
     </>
   );

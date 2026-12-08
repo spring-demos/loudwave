@@ -1,0 +1,20 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--lw-space-2));
+  left: 0;
+  z-index: var(--lw-z-popover);
+  width: var(--lw-size-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-4);
+  padding: var(--lw-space-5);
+  background: var(--lw-color-surface);
+  border: var(--lw-border);
+  border-radius: var(--lw-radius-lg);
+}

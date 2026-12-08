@@ -1,0 +1,12 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-1);
+  padding: var(--lw-space-4);
+  background: var(--lw-color-surface);
+  border-radius: var(--lw-radius-lg);
+}
+
+.meter {
+  margin-top: var(--lw-space-4);
+}

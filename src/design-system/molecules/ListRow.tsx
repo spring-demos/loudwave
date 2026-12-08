@@ -12,9 +12,11 @@ type Props = {
   to?: string;
   onClick?: () => void;
   unread?: boolean;
+  /** Fades the row back, for rows outside the current filter. */
+  dimmed?: boolean;
 };
 
-export function ListRow({ title, meta, leading, trailing, to, onClick, unread }: Props) {
+export function ListRow({ title, meta, leading, trailing, to, onClick, unread, dimmed }: Props) {
   const body = (
     <>
       {leading}
@@ -29,7 +31,7 @@ export function ListRow({ title, meta, leading, trailing, to, onClick, unread }:
       {trailing ? <span className={styles.trailing}>{trailing}</span> : null}
     </>
   );
-  const cls = cn(styles.row, unread && styles.unread);
+  const cls = cn(styles.row, unread && styles.unread, dimmed && styles.dimmed);
   if (to) {
     return (
       <Link to={to} className={cls} onClick={onClick}>

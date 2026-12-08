@@ -1,0 +1,43 @@
+.map {
+  position: relative;
+  aspect-ratio: 734 / 427;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dot {
+  fill: var(--lw-color-text);
+  cursor: pointer;
+}
+
+.dot:focus-visible {
+  outline: var(--lw-focus-ring);
+}
+
+.tip {
+  fill: var(--lw-color-fill);
+  stroke: var(--lw-color-border);
+}
+
+.tipTitle {
+  fill: var(--lw-color-text);
+  font-size: var(--lw-text-title-size);
+  font-weight: var(--lw-font-weight-medium);
+}
+
+.tipBody {
+  fill: var(--lw-color-text-secondary);
+  font-size: var(--lw-text-body-size);
+}

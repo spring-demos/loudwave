@@ -1,0 +1,16 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-space-6);
+  width: 100%;
+  max-width: var(--lw-size-page);
+  margin-inline: auto;
+}
+
+.relaxed {
+  gap: var(--lw-space-10);
+}
+
+.loose {
+  gap: var(--lw-space-12);
+}

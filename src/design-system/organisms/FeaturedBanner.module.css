@@ -8,6 +8,14 @@
   min-height: 180px;
 }
 
+.highlight {
+  --lw-color-surface: var(--lw-color-highlight);
+  --lw-color-text: var(--lw-color-highlight-text);
+  --lw-color-text-secondary: var(--lw-color-highlight-text);
+  --lw-color-bg: var(--lw-color-highlight-inverse);
+  --lw-radius-md: var(--lw-radius-xl);
+}
+
 .art {
   width: 100%;
   height: 100%;

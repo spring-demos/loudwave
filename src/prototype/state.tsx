@@ -36,7 +36,6 @@ export type ProtoState = {
   insPlat: string;
   range: string;
   open: Record<string, boolean>;
-  pop: string | null;
   studioTab: string;
   libTab: string;
   libSort: { key: string; dir: number };
@@ -93,7 +92,6 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
     insPlat: "All platforms",
     range: "28d",
     open: { [groupOf(routeName)]: true },
-    pop: null,
     studioTab: "All",
     libTab: "All",
     libSort: { key: "streams", dir: -1 },
@@ -137,7 +135,6 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
     setS((cur) => ({
       ...cur,
       open: { ...cur.open, [groupOf(routeName)]: true },
-      pop: null,
       profileOpen: false,
       playing: routeName === "track" ? false : cur.playing,
       playPos: routeName === "track" ? 0.32 : cur.playPos,
@@ -154,7 +151,7 @@ export function ProtoProvider({ children, routeName }: { children: ReactNode; ro
           ...cur,
           hidden: cur.hidden.includes(key) ? cur.hidden.filter((k) => k !== key) : [...cur.hidden, key],
         })),
-      resetWidgets: () => setS((cur) => ({ ...cur, hidden: [], pop: null })),
+      resetWidgets: () => setS((cur) => ({ ...cur, hidden: [] })),
       showToast: (msg) => {
         const id = pushToast(msg);
         window.setTimeout(() => dismissToast(id), 2400);

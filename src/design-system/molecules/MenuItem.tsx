@@ -9,9 +9,11 @@ type Props = {
   onSelect?: () => void;
   heading?: boolean;
   trailing?: ReactNode;
+  /** Menu semantics when the item sits in a `role="menu"` list; a radio item reports `checked` as `aria-checked`. */
+  role?: "menuitem" | "menuitemradio";
 };
 
-export function MenuItem({ label, checked, onSelect, heading, trailing }: Props) {
+export function MenuItem({ label, checked, onSelect, heading, trailing, role }: Props) {
   if (heading) {
     return (
       <div className={cn(styles.item, styles.heading)} id={`menu-${label}`}>
@@ -20,9 +22,16 @@ export function MenuItem({ label, checked, onSelect, heading, trailing }: Props)
     );
   }
   return (
-    <button type="button" className={styles.item} onClick={onSelect} aria-pressed={checked}>
+    <button
+      type="button"
+      className={styles.item}
+      onClick={onSelect}
+      role={role}
+      aria-pressed={role ? undefined : checked}
+      aria-checked={role === "menuitemradio" ? !!checked : undefined}
+    >
       <span>{label}</span>
-      {checked !== undefined ? <Checkbox checked={checked} /> : trailing}
+      {checked !== undefined && role !== "menuitemradio" ? <Checkbox checked={checked} /> : trailing}
     </button>
   );
 }

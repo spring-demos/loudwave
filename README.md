@@ -2,7 +2,7 @@
 
 Loudwave is a music distribution and analytics app. Artists deliver releases to streaming platforms and read streams, completion, saves, followers, countries, and playlist placements from one dark workspace.
 
-The interface is built only from the design system in `src/design-system`. Pages do not invent their own controls.
+The interface is built only from the design system in `src/design-system`. Pages do not invent their own controls. `npm run lint` fails on any HTML element, `className`, inline style or style sheet in the running app (`src/app`, `src/prototype`).
 
 ## Run
 
@@ -55,7 +55,7 @@ Each layer has an `index.ts` barrel. Storybook is grouped as Tokens, Sub-atoms, 
 
 Tokens have two layers:
 
-- Dark theme, taken from the prototype: screen `#0b0d12`, grey `#212224`, border `#30343b`, text `#fff` / `#c7cddb`, success `#28bf45`, danger `#ff7666`, icon secondary `#dfe2ed`. The full sheet is `src/styles/loudwave.css`.
+- Dark theme, taken from the prototype: screen `#0b0d12`, grey `#212224`, border `#30343b`, text `#fff` / `#c7cddb`, success `#28bf45`, danger `#ff7666`, icon secondary `#dfe2ed`. The full sheet is `src/styles/tokens.css`, with the base styles in `src/styles/global.css`.
 - Semantic names: `bg`, `surface`, `border`, `text`, `textSecondary`, `deltaPositive`, `deltaNegative`, `flag`.
 
 Spacing is a 4px grid. Buttons are 32px (28px small) with an 8px radius. Icon buttons are 32×32. Fields are 36px. Checkboxes are 16px. The workspace mark is a 44px tile. Motion uses `cubic-bezier(0.23, 1, 0.32, 1)` and collapses under `prefers-reduced-motion`.
@@ -115,7 +115,7 @@ Nothing in this repo imports `@hugeicons-pro` or a Pro-only style (solid, duoton
 | Chevron down (nav, sort, menus) | `ArrowDown01Icon` | `@hugeicons/core-free-icons` |
 | Chevron up (sort) | `ArrowUp01Icon` | `@hugeicons/core-free-icons` |
 | Breadcrumb home | `Home01Icon` | `@hugeicons/core-free-icons` |
-| Breadcrumb and "View track" arrow | `ArrowDown01Icon` (rotated by the existing CSS) | `@hugeicons/core-free-icons` |
+| Breadcrumb separator and search page results | `ArrowRight01Icon` | `@hugeicons/core-free-icons` |
 | Studio home | `Home01Icon` | `@hugeicons/core-free-icons` |
 | Analytics hub | `AnalyticsUpIcon` | `@hugeicons/core-free-icons` |
 | Music folder | `Folder01Icon` | `@hugeicons/core-free-icons` |

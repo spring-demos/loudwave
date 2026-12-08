@@ -1,5 +1,6 @@
 import { Button } from "../atoms/index.ts";
 import { Text } from "../sub-atoms/index.ts";
+import { cn } from "../cn.ts";
 import styles from "./FeaturedBanner.module.css";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   meta: string;
   action: string;
   to: string;
+  /** `highlight` sets the banner on the light highlight colour with dark copy, in either theme. */
+  tone?: "default" | "highlight";
 };
 
 export function FeaturedBanner({
@@ -22,9 +25,10 @@ export function FeaturedBanner({
   meta,
   action,
   to,
+  tone = "default",
 }: Props) {
   return (
-    <article className={styles.banner}>
+    <article className={cn(styles.banner, tone === "highlight" && styles.highlight)}>
       <img className={styles.art} src={cover} alt="" />
       <div className={styles.copy}>
         <Text variant="caption" tone="secondary">

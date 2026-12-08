@@ -156,7 +156,7 @@
   --lw-shadow: none;
 }
 
-/* Light theme: the same color roles with the light palette (Figma light variables, as in loudwave.css :root).
+/* Light theme: the same color roles with the light palette (Figma light variables).
    Dark stays the default above; set data-theme="light" on the root element to switch. */
 [data-theme="light"] {
   color-scheme: light;

@@ -1,1 +1,30 @@
-.list { display: flex; gap: var(--lw-space-2); list-style: none; margin: 0; padding: 0; color: var(--lw-color-text-secondary); } .list a { color: var(--lw-color-accent); }
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--lw-color-text-secondary);
+  font-size: var(--lw-text-caption-size);
+  font-weight: var(--lw-font-weight-medium);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--lw-space-1);
+}
+
+.list a {
+  color: inherit;
+  border-radius: var(--lw-radius-xs);
+}
+
+.list a:hover {
+  color: var(--lw-color-text);
+}
+
+.home {
+  display: inline-flex;
+}
