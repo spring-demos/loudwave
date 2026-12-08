@@ -6,8 +6,8 @@
   gap: var(--lw-space-2);
   padding: var(--lw-space-4);
   border: 0;
-  border-radius: var(--lw-radius-md);
   background: transparent;
+  isolation: isolate;
   color: inherit;
   text-align: left;
 }
@@ -23,8 +23,17 @@
   border-bottom: var(--lw-border);
 }
 
-.row:hover,
-.selected {
+/* The hover and selected fill stops 4px short of the dividers above and below, so it never touches them. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: var(--lw-space-1) 0;
+  z-index: -1;
+  border-radius: var(--lw-radius-md);
+}
+
+.row:hover::before,
+.selected::before {
   background: var(--lw-color-fill);
 }
 
