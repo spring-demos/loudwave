@@ -23,13 +23,23 @@
   border-bottom: var(--lw-border);
 }
 
-/* The hover and selected fill stops 4px short of the dividers above and below, so it never touches them. */
+/* The hover and selected fill stops 4px short of the dividers above and below, so it never touches them. At
+   the list's own edges there is no divider, so the fill runs to the row and keeps the list's padding on all
+   sides. */
 .row::before {
   content: "";
   position: absolute;
   inset: var(--lw-space-1) 0;
   z-index: -1;
   border-radius: var(--lw-radius-md);
+}
+
+.row:first-child::before {
+  top: 0;
+}
+
+.row:last-child::before {
+  bottom: 0;
 }
 
 .row:hover::before,
