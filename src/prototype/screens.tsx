@@ -284,7 +284,7 @@ export function AnalyticsScreen() {
                   meta={fmt(c.streams)}
                   leading={
                     <Tile>
-                      <Flag code={flagCode(c.flag)} label={c.name} />
+                      <Flag code={flagCode(c.flag)} label={c.name} size={36} />
                     </Tile>
                   }
                   onClick={() => {
@@ -393,7 +393,7 @@ export function InsightsScreen() {
                 meta={c.country}
                 leading={
                   <Tile>
-                    <Flag code={flagCode(c.flag)} label={c.country} />
+                    <Flag code={flagCode(c.flag)} label={c.country} size={36} />
                   </Tile>
                 }
                 trailing={<Figure value={fmt(c.streams * share)} unit="streams" />}

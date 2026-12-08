@@ -40,7 +40,8 @@ function Vertical({ colors }: { colors: string[] }) {
   );
 }
 
-export function Flag({ code, label }: { code: CountryCode; label: string }) {
+/** `size` is the flag's width in px; the height follows at 4:3. */
+export function Flag({ code, label, size = 16 }: { code: CountryCode; label: string; size?: number }) {
   let body = <span style={{ background: "var(--lw-color-surface)", width: "100%" }} />;
   if (code === "US") {
     body = (
@@ -72,8 +73,8 @@ export function Flag({ code, label }: { code: CountryCode; label: string }) {
       >
         <span
           style={{
-            width: 6,
-            height: 6,
+            height: "50%",
+            aspectRatio: 1,
             borderRadius: 999,
             background: "var(--lw-color-flag-red)",
           }}
@@ -92,11 +93,10 @@ export function Flag({ code, label }: { code: CountryCode; label: string }) {
       >
         <span
           style={{
-            width: 0,
-            height: 0,
-            borderLeft: "5px solid transparent",
-            borderRight: "5px solid transparent",
-            borderBottom: "8px solid var(--lw-color-flag-yellow)",
+            width: "62.5%",
+            height: "66.67%",
+            clipPath: "polygon(50% 0, 100% 100%, 0 100%)",
+            background: "var(--lw-color-flag-yellow)",
           }}
         />
       </span>
@@ -126,7 +126,7 @@ export function Flag({ code, label }: { code: CountryCode; label: string }) {
   }
 
   return (
-    <span className={styles.flag} title={label} aria-hidden="true">
+    <span className={styles.flag} style={{ width: size, borderRadius: size / 8 }} title={label} aria-hidden="true">
       {body}
     </span>
   );
