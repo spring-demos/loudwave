@@ -20,7 +20,7 @@
 }
 
 .root[data-open="false"] {
-  animation-direction: reverse;
+  animation-name: slide-out;
 }
 
 .head {
@@ -60,6 +60,13 @@
 @keyframes slide {
   from { transform: translateX(100%); }
   to { transform: none; }
+}
+
+/* Its own keyframes, not slide reversed: reversing a finished animation doesn't replay it, so animationend never fires
+   and the drawer stays mounted. */
+@keyframes slide-out {
+  from { transform: none; }
+  to { transform: translateX(100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

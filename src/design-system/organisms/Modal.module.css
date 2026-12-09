@@ -29,7 +29,7 @@
 }
 
 .dialog[data-open="false"] {
-  animation-direction: reverse;
+  animation-name: fall;
 }
 
 @keyframes rise {
@@ -40,6 +40,19 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Its own keyframes, not rise reversed: reversing a finished animation doesn't replay it, so animationend never fires
+   and the overlay stays up. */
+@keyframes fall {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--lw-rise)) scale(var(--lw-press-scale));
   }
 }
 
